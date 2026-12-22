@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "My profile" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:760px">
+    <div class="page-head">
+      <div>
+        <h1 class="h3 mb-1">{% trans "My profile" %}</h1>
+        <div class="sub">{% trans "Keep your contact details up to date so the hospital can reach you." %}</div>
+      </div>
+      <a href="{% url 'dashboards:patient' %}" class="btn btn-outline-primary btn-sm">{% trans "Back to dashboard" %}</a>
+    </div>
+    <div class="sc-card">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="avatar avatar-lg">{{ user.first_name|first }}{{ user.last_name|first }}</div>
+        <div>
+          <h5 class="mb-0">{{ user.display_name }}</h5>
+          <div class="meta">{{ user.email }}</div>
+          <span class="badge badge-soft mt-1">{{ user.get_role_display }}</span>
+        </div>
+      </div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "partials/form.html" %}
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>{% trans "Save changes" %}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

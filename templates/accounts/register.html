@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Create a patient account" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="auth-card" style="max-width:620px">
+    <div class="text-center mb-4">
+      <h4 class="mb-1">{% trans "Create your patient account" %}</h4>
+      <p class="meta mb-0">{% trans "Registration always creates a patient account. Doctor and administrator accounts are created by the hospital administration." %}</p>
+    </div>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "partials/form.html" %}
+      <button class="btn btn-primary w-100" type="submit"><i class="fa-solid fa-user-plus me-2"></i>{% trans "Create account" %}</button>
+    </form>
+    <p class="meta text-center mt-3 mb-0">{% trans "Already registered?" %}<a href="{% url 'accounts:login' %}">{% trans "Log in" %}</a></p>
+  </div>
+</div>
+{% endblock %}

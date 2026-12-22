@@ -1,0 +1,47 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% load ui %}
+{% block title %}{% trans "Activity log" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div><h1>{% trans "System activity log" %}</h1><div class="sub">{% blocktrans count counter=page_obj.paginator.count %}{{ counter }} entry. Every login, booking, admin change and blocked attempt is recorded here.{% plural %}{{ counter }} entries. Every login, booking, admin change and blocked attempt is recorded here.{% endblocktrans %}</div></div>
+</div>
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="{% trans 'Action or description' %}" style="max-width:280px">
+  <select class="form-select" name="severity" style="max-width:200px">
+    <option value="">{% trans "All severities" %}</option>
+    {% for value, label in severities %}<option value="{{ value }}" {% if value == current_severity %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-outline-primary">{% trans "Filter" %}</button>
+</form>
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>{% trans "When" %}</th><th>{% trans "Action" %}</th><th>{% trans "User" %}</th><th>{% trans "Description" %}</th><th>{% trans "Object" %}</th><th>{% trans "IP" %}</th><th>{% trans "Severity" %}</th></tr></thead>
+    <tbody>
+      {% for entry in logs %}
+        <tr>
+          <td class="meta">{{ entry.created_at|date:"d M Y H:i:s" }}</td>
+          <td><strong>{{ entry.action|audit_action }}</strong></td>
+          <td class="meta">{{ entry.username_snapshot|audit_user }}</td>
+          <td class="meta">{{ entry.description|audit_text }}</td>
+          <td class="meta">{{ entry.model_name }}{% if entry.object_id %} #{{ entry.object_id }}{% endif %}</td>
+          <td class="meta">{{ entry.ip_address|default:"-" }}</td>
+          <td>
+            {% if entry.severity == "critical" %}<span class="badge bg-danger">{% trans "critical" %}</span>
+            {% elif entry.severity == "warning" %}<span class="badge bg-warning text-dark">{% trans "warning" %}</span>
+            {% else %}<span class="badge bg-secondary">{% trans "info" %}</span>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7"><div class="empty-state">{% trans "No log entries." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+  <nav class="mt-3"><ul class="pagination">
+    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&severity={{ current_severity }}">{% trans "Previous" %}</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&severity={{ current_severity }}">{% trans "Next" %}</a></li>{% endif %}
+  </ul></nav>
+{% endif %}
+{% endblock %}

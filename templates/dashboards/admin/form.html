@@ -1,0 +1,20 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% if object %}{% trans "Edit" %}{% else %}{% trans "Create" %}{% endif %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div>
+    <h1>{% if object %}Edit {{ object }}{% else %}New record{% endif %}</h1>
+    <div class="sub">All changes are written to the audit log with your username and IP address.</div>
+  </div>
+</div>
+<div class="sc-card" style="max-width:760px">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% include "partials/form.html" %}
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk me-2"></i>Save</button>
+      <a href="javascript:history.back()" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

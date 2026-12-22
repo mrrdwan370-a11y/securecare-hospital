@@ -1,0 +1,1 @@
+http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali (GET)  # /home/sandbox/.local/bin/sqlmap -u http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali --batch --level=1 --risk=1 --technique=BEU --threads=1 --output-dir=/workspace/security_testing/evidence/sqlmap_vuln

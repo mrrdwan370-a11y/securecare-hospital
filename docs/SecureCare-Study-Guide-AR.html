@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل المذاكرة - SecureCare</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  html { direction: rtl; }
+  body {
+    font-family: "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+    direction: rtl;
+    text-align: right;
+    font-size: 11pt;
+    line-height: 2.0;
+    color: #10233d;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+  }
+  p { margin: 0 0 10pt; }
+  h1 { color: #0d3b7d; font-size: 19pt; line-height: 1.7; margin: 0 0 10pt; }
+  h2 {
+    color: #12539f; font-size: 14pt; line-height: 1.7;
+    margin: 24pt 0 10pt; padding-bottom: 5pt;
+    border-bottom: 2px solid #dfe8f3;
+    page-break-after: avoid;
+  }
+  h3 { color: #1a6fc4; font-size: 12pt; line-height: 1.7; margin: 16pt 0 6pt; page-break-after: avoid; }
+  ul, ol { margin: 0 0 10pt; padding-right: 20pt; padding-left: 0; }
+  li { margin-bottom: 6pt; line-height: 2.0; }
+  .en {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 9.5pt;
+    background: #f4f9ff;
+    border: 1px solid #e3edf9;
+    border-radius: 3px;
+    padding: 0 3px;
+    unicode-bidi: isolate;
+  }
+  bdi { unicode-bidi: isolate; }
+  pre {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    background: #f4f9ff;
+    border: 1px solid #dfe8f3;
+    border-radius: 5px;
+    padding: 9pt 11pt;
+    margin: 8pt 0 12pt;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 8.8pt;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 8pt 0 14pt;
+    font-size: 10pt;
+    page-break-inside: auto;
+  }
+  th, td {
+    border: 1px solid #dfe8f3;
+    padding: 6pt 8pt;
+    vertical-align: top;
+    text-align: right;
+    line-height: 1.85;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  th { background: #e7f1fd; color: #0a2a5e; font-weight: bold; }
+  tr { page-break-inside: avoid; }
+  .tip { background: #e9f8ee; border-right: 4px solid #1e9e4a; padding: 10pt 12pt; margin: 10pt 0 14pt; line-height: 2.0; }
+  .warn { background: #fff8e6; border-right: 4px solid #e0a800; padding: 10pt 12pt; margin: 10pt 0 14pt; line-height: 2.0; }
+  .tip, .warn { page-break-inside: avoid; }
+  .ltrquote { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: "DejaVu Sans Mono", monospace; font-size: 9.5pt; background: #f4f9ff; border: 1px solid #dfe8f3; border-radius: 4px; padding: 8pt 10pt; margin: 8pt 0 12pt; line-height: 1.7; }
+  .cover { text-align: center; padding-top: 50mm; }
+  .cover .b { font-size: 26pt; color: #12539f; font-weight: bold; line-height: 1.6; }
+  .cover .s { font-size: 13pt; color: #5b6b81; line-height: 1.9; }
+  .pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="b">مستشفى <bdi dir="ltr">SecureCare</bdi></div>
+  <p class="s">دليل المذاكرة والشرح خطوة بخطوة</p>
+  <p class="s">مشروع نظام حجز مواعيد المستشفى</p>
+  <p class="s"><bdi dir="ltr">Django + Cybersecurity Basics (Option 2)</bdi></p>
+</div>
+
+<div class="pagebreak"></div>
+<h1>قبل ما تبدأ: إزاي تستخدم الدليل ده</h1>
+<p>الدليل ده مش شرح كود وخلاص. هدفه إنك تقدر تقف قدام الدكتور وتشرح مشروعك بثقة: إيه اللي عملته، ليه عملته كده، وإيه اللي جربته ولقيت إيه.</p>
+<p>كل جزء فيه تلات حاجات: <strong>الفكرة</strong>، و<strong>إزاي بيشتغل</strong>، و<strong>إيه اللي تقوله</strong> لو حد سألك.</p>
+<div class="tip">الكود والأسماء كلها بالإنجليزي زي ما هي، زي <span class="en" dir="ltr">Appointment</span> و<span class="en" dir="ltr">DoctorSchedule</span> و<span class="en" dir="ltr">transaction.atomic</span>، والشرح بالعربي. ده اللي طلبه المشروع بالظبط، وده اللي هيخلي شكلك احترافي.</div>
+
+<h2>١. المشروع بيعمل إيه في سطرين</h2>
+<p>نظام مستشفى فيه تلات أنواع مستخدمين: <strong>مريض</strong> بيحجز موعد، و<strong>دكتور</strong> بيوافق أو يرفض ويشوف يومه، و<strong>أدمن</strong> بيدير كل حاجة.</p>
+<p>الحجز مبني على جدول عمل الدكتور الأسبوعي، ومستحيل يحصل حجز مكرر لنفس الوقت، وكل حاجة بتحصل بتتسجل في <span class="en" dir="ltr">AuditLog</span>.</p>
+<p>وفيه جزء تاني مهم: اختبرت النظام بنفسي كهاكر، بإذن وعلى جهازي، بـ <span class="en" dir="ltr">sqlmap</span> و<span class="en" dir="ltr">OWASP ZAP</span>، ولقيت مشاكل حقيقية وصلّحتها وأعدت الاختبار. النتايج الحقيقية موجودة في مجلد <span class="en" dir="ltr">security_testing/evidence</span>.</p>
+
+<h2>٢. تشغيل المشروع على اللابتوب</h2>
+<p>على <bdi dir="ltr">Windows</bdi> مع <bdi dir="ltr">VS Code</bdi>، افتح <bdi dir="ltr">Command Prompt</bdi> جوّه مجلد المشروع واكتب الأوامر دي واحد ورا التاني:</p>
+<pre>python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver</pre>
+<p>بعد كده افتح المتصفح على <span class="en" dir="ltr">http://127.0.0.1:8000</span>. الحسابات الجاهزة:</p>
+<table>
+  <thead><tr><th style="width:30%">الحساب</th><th style="width:35%">اسم المستخدم</th><th style="width:35%">كلمة المرور</th></tr></thead>
+  <tr><td>الأدمن</td><td><span class="en" dir="ltr">admin</span></td><td><span class="en" dir="ltr">Admin@SecureCare2026</span></td></tr>
+  <tr><td>دكتور</td><td><span class="en" dir="ltr">dr.hassan</span></td><td><span class="en" dir="ltr">Doctor@2026</span></td></tr>
+  <tr><td>مريض</td><td><span class="en" dir="ltr">omar.patient</span></td><td><span class="en" dir="ltr">Patient@2026</span></td></tr>
+</table>
+<div class="warn">لو ظهرلك خطأ <span class="en" dir="ltr">No module named django</span> يبقى البيئة مش متفعلة. اكتب <span class="en" dir="ltr">venv\Scripts\activate</span> تاني، واتأكد إن أول السطر بقى فيه <span class="en" dir="ltr">(venv)</span>.</div>
+
+<h2>٣. الهيكل: كل تطبيق بيعمل إيه</h2>
+<table>
+  <thead><tr><th style="width:32%">التطبيق</th><th style="width:68%">مسؤوليته</th></tr></thead>
+  <tr><td><span class="en" dir="ltr">core</span></td><td>الصفحة الرئيسية، صفحة الاتصال، وهيدرز الأمان</td></tr>
+  <tr><td><span class="en" dir="ltr">accounts</span></td><td>جدول المستخدمين والأدوار، تسجيل الدخول، الحماية من محاولات الدخول المتكررة</td></tr>
+  <tr><td><span class="en" dir="ltr">hospital</span></td><td>التخصصات، جدول عمل الدكاترة، الإجازات، أيام العطلات</td></tr>
+  <tr><td><span class="en" dir="ltr">appointments</span></td><td>المواعيد وقواعد الحجز في ملف <span class="en" dir="ltr">services.py</span></td></tr>
+  <tr><td><span class="en" dir="ltr">dashboards</span></td><td>لوحات المريض والدكتور والأدمن</td></tr>
+  <tr><td><span class="en" dir="ltr">auditlog</span></td><td>سجل كل حركة في النظام</td></tr>
+  <tr><td><span class="en" dir="ltr">securitylab</span></td><td>الـ <bdi dir="ltr">endpoint</bdi> الضعيف المعزول اللي بنشرح عليه الـ <bdi dir="ltr">SQL Injection</bdi></td></tr>
+</table>
+<p><strong>إيه اللي تقوله:</strong> قسمّت المشروع لتطبيقات، كل واحد له مسؤولية واحدة، عشان الكود يبقى مقروء وسهل نضيف عليه.</p>
+
+<h2>٤. قاعدة البيانات: أهم أربع جداول</h2>
+<ul>
+  <li><span class="en" dir="ltr">User</span>: فيه خانة <span class="en" dir="ltr">role</span> بقيم <bdi dir="ltr">patient</bdi> و<bdi dir="ltr">doctor</bdi> و<bdi dir="ltr">admin</bdi>. كل الصلاحيات مبنية على الخانة دي.</li>
+  <li><span class="en" dir="ltr">DoctorProfile</span>: بيانات الدكتور، ومرتبط بجدول <span class="en" dir="ltr">Specialty</span>.</li>
+  <li><span class="en" dir="ltr">DoctorSchedule</span>: يوم الأسبوع، ومن الساعة كام لكام، ومدة الموعد، وأقصى عدد مواعيد.</li>
+  <li><span class="en" dir="ltr">Appointment</span>: المريض، والدكتور، والتاريخ، والوقت، والحالة.</li>
+</ul>
+<div class="tip">
+  <p style="margin-bottom:6pt">أقوى نقطة في المشروع كله: قيد في قاعدة البيانات نفسها بيمنع حجز نفس الوقت لنفس الدكتور مرتين، حتى لو اتنين ضغطوا «احجز» في نفس اللحظة.</p>
+  <p style="margin-bottom:0"><span class="en" dir="ltr">UniqueConstraint(fields=["doctor","date","start_time"], condition=Q(status__in=("pending","approved","completed")))</span></p>
+</div>
+<p>وكمان <span class="en" dir="ltr">transaction.atomic</span> و<span class="en" dir="ltr">select_for_update</span> جوّه الـ <bdi dir="ltr">service</bdi>.</p>
+
+<h2>٥. رحلة الحجز خطوة بخطوة</h2>
+<ol>
+  <li>المريض يختار التخصص.</li>
+  <li>يشوف دكاترة التخصص.</li>
+  <li>يدخل على صفحة الدكتور ويختار يوم من شريط الـ <bdi dir="ltr">14</bdi> يوم، ومكتوب جنب كل يوم كام ميعاد فاضي.</li>
+  <li>النظام بيحسب الأوقات المتاحة من جدول عمل الدكتور: بيشيل المحجوز، واللي فات، والإجازات، والعطلات، والحد الأقصى.</li>
+  <li>يكتب سبب الزيارة (١٠ حروف على الأقل) ويضغط تأكيد.</li>
+  <li>الموعد يبدأ بحالة <span class="en" dir="ltr">pending</span>، والدكتور يوافق أو يرفض.</li>
+  <li>لو المريض لغى، الوقت بيرجع متاح فورًا.</li>
+</ol>
+<p><strong>ليه التحقق في السيرفر؟</strong> لأن أي حاجة في المتصفح ممكن تتغير بأداة زي <bdi dir="ltr">Burp</bdi>. السيرفر بيعيد الحساب من الأول، ومش بيثق في اللي جاي من الفورم.</p>
+
+<h2>٦. الأدوار: إزاي منعت كل واحد يشوف حاجة مش بتاعته</h2>
+<table>
+  <thead><tr><th style="width:46%">الحالة</th><th style="width:54%">النتيجة</th></tr></thead>
+  <tr><td>مريض يفتح رابط موعد مريض تاني</td><td><span class="en" dir="ltr">403</span>، والسطر بيتسجل في الـ <span class="en" dir="ltr">AuditLog</span></td></tr>
+  <tr><td>دكتور يفتح <span class="en" dir="ltr">/dashboard/staff/</span></td><td><span class="en" dir="ltr">403</span></td></tr>
+  <tr><td>مريض يحاول يغيّر حالة موعد</td><td>مفيش <bdi dir="ltr">endpoint</bdi> أصلاً، ورفض في الـ <bdi dir="ltr">service</bdi></td></tr>
+  <tr><td>دكتور يحاول يخلّي نفسه أدمن</td><td>مستحيل: الـ <span class="en" dir="ltr">role</span> بيتحدد في السيرفر مش من الفورم</td></tr>
+</table>
+
+<h2>٧. الجزء الأمني: إيه اللي جربته وطلع إيه</h2>
+<h3>أ) حقن <bdi dir="ltr">SQL</bdi> بأداة <bdi dir="ltr">sqlmap</bdi></h3>
+<p>عملت <bdi dir="ltr">endpoint</bdi> معزول اسمه <span class="en" dir="ltr">/lab/vulnerable/</span> بيبني الاستعلام بـ <bdi dir="ltr">string formatting</bdi>، وده الغلط المقصود. جدوله فيه بيانات وهمية بس، وبيشتغل من <span class="en" dir="ltr">localhost</span> بس، ومش موجود في الـ <bdi dir="ltr">URLs</bdi> أصلاً إلا لو <span class="en" dir="ltr">LAB_MODE=True</span>.</p>
+<pre>sqlmap -u "http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali" \
+       --batch --dbms=SQLite --union-char=1 \
+       --sql-query="SELECT * FROM securitylab_labuser"</pre>
+<p>النتيجة الحقيقية: <bdi dir="ltr">sqlmap</bdi> أكد تلات أنواع حقن، وهي <bdi dir="ltr">error-based</bdi> و<bdi dir="ltr">time-based blind</bdi> و<bdi dir="ltr">UNION</bdi>، وطلع الجدول كله (خمس صفوف).</p>
+<p>ونفس الفيتشر على <span class="en" dir="ltr">/lab/safe/</span> بنفس الأمر طلع:</p>
+<div class="ltrquote">all tested parameters do not appear to be injectable</div>
+<p><strong>الدرس:</strong> الفرق بين الكود الغلط والصح سطر واحد، وهو تمرير القيمة كـ <bdi dir="ltr">parameter</bdi> بدل دمجها في نص الاستعلام.</p>
+
+<h3>ب) فحص <bdi dir="ltr">OWASP ZAP</bdi> قبل وبعد</h3>
+<table>
+  <thead><tr><th style="width:24%">المرحلة</th><th style="width:76%">النتيجة</th></tr></thead>
+  <tr><td>قبل</td><td>٢٦١ تنبيه، منهم <bdi dir="ltr">Medium</bdi>: مفيش <bdi dir="ltr">CSP</bdi>، وموارد من <bdi dir="ltr">CDN</bdi> بدون <bdi dir="ltr">SRI</bdi></td></tr>
+  <tr><td>بعد</td><td>١١٢ تنبيه، ومفيش <bdi dir="ltr">High</bdi>، وفاضل <bdi dir="ltr">Medium</bdi> واحد وهو <span class="en" dir="ltr">style-src unsafe-inline</span> ومقبول وله سبب مكتوب</td></tr>
+</table>
+<p>اللي عملته: هيدر <span class="en" dir="ltr">Content-Security-Policy</span> صارم، ونقلت <bdi dir="ltr">Bootstrap</bdi> و<bdi dir="ltr">Font Awesome</bdi> جوّه المشروع بدل الـ <bdi dir="ltr">CDN</bdi>، وشلت الـ <bdi dir="ltr">inline event handlers</bdi>، وغيّرت هيدر <span class="en" dir="ltr">Server</span>، وخليت الـ <bdi dir="ltr">CSRF cookie</bdi> بـ <bdi dir="ltr">HttpOnly</bdi>.</p>
+
+<h3>ج) عشرة اختبارات يدوية حقيقية</h3>
+<p>اختبرت <bdi dir="ltr">IDOR</bdi>، وتصعيد الصلاحيات، و<bdi dir="ltr">CSRF</bdi>، وحقن في فورم الدخول، و<bdi dir="ltr">XSS</bdi> مخزّن، وقفل الحساب بعد خمس محاولات، وحجز خارج مواعيد العمل، وهيدرز الأمان.</p>
+<p>النتيجة: <strong>عشرة من عشرة نجحت</strong>، يعني النظام منع كل المحاولات دي.</p>
+
+<h3>د) ثمانية وخمسين اختبار آلي</h3>
+<pre>python manage.py test</pre>
+<p>بيغطوا: التسجيل، والدخول، والخروج، وصلاحيات الأدوار، وقيود الدكتور والمريض، وصلاحيات الأدمن، والحجز، والإلغاء، وصحة الجدول، ومنع الحجز المزدوج، و<bdi dir="ltr">IDOR</bdi>، وأمان الاستعلامات، و<bdi dir="ltr">CSRF</bdi>، والتحقق من المدخلات.</p>
+
+<h2>٨. أسئلة متوقعة وإجابتها</h2>
+<table>
+  <thead><tr><th style="width:34%">السؤال</th><th style="width:66%">الإجابة</th></tr></thead>
+  <tr><td>ليه استخدمت <bdi dir="ltr">SQLite</bdi>؟</td><td>المشروع محلي وللمرحلة الدراسية، و<bdi dir="ltr">Django</bdi> بيدعم تغييره لـ <bdi dir="ltr">PostgreSQL</bdi> بتغيير سطرين في <span class="en" dir="ltr">settings.py</span>.</td></tr>
+  <tr><td>إزاي منعت الحجز المزدوج؟</td><td>تلات طبقات: تحقق في الـ <bdi dir="ltr">service</bdi>، و<bdi dir="ltr">transaction</bdi> مع <bdi dir="ltr">row lock</bdi>، وقيد <bdi dir="ltr">UNIQUE</bdi> في قاعدة البيانات نفسها.</td></tr>
+  <tr><td>إزاي منعت الـ <bdi dir="ltr">IDOR</bdi>؟</td><td>كل <bdi dir="ltr">view</bdi> بيتأكد إن الصف بتاع المستخدم الحالي، مش أي مستخدم داخل.</td></tr>
+  <tr><td>ليه الـ <bdi dir="ltr">endpoint</bdi> الضعيف موجود أصلاً؟</td><td>لأن المشروع بيطلب إثبات عملي للثغرة. عزلته في تطبيق منفصل وجدول وهمي، ومنعته من الشبكة، ومش بيتسجل في الـ <bdi dir="ltr">URLs</bdi> إلا لما أفعّله أنا.</td></tr>
+  <tr><td>إيه اللي لسه ناقص؟</td><td><span class="en" dir="ltr">style-src unsafe-inline</span> بسبب خصائص <bdi dir="ltr">style</bdi> الصغيرة في القوالب، وحلّه نقلها للـ <bdi dir="ltr">CSS</bdi>. وكمان في التطوير الملفات الثابتة بيقدمها سيرفر <bdi dir="ltr">Django</bdi> فبتفوت الهيدرز، وده بيتحل في الإنتاج بـ <bdi dir="ltr">nginx</bdi>.</td></tr>
+  <tr><td>إزاي بتحمي كلمات السر؟</td><td><bdi dir="ltr">Django</bdi> بيعمل <bdi dir="ltr">hash</bdi> بـ <bdi dir="ltr">PBKDF2</bdi>، ومفيش كلمة سر مخزنة كنص، وفيه <bdi dir="ltr">validators</bdi> للكلمة الضعيفة.</td></tr>
+</table>
+
+<h2>٩. سيناريو العرض في عشر دقايق</h2>
+<ol>
+  <li>افتح الصفحة الرئيسية، وبعدها التخصصات، وبعدها دكتور، واحجز ميعاد. دقيقتين.</li>
+  <li>ادخل كدكتور ووافق على الطلب. دقيقة.</li>
+  <li>ادخل كأدمن ووريهم إدارة التخصصات والـ <span class="en" dir="ltr">Audit Log</span>. دقيقتين.</li>
+  <li>جرّب تحجز نفس الميعاد من متصفح تاني، المفروض يترفض. دقيقة.</li>
+  <li>بأداة <bdi dir="ltr">Burp</bdi> غيّر رقم الموعد في الرابط، المفروض يطلع <span class="en" dir="ltr">403</span>. دقيقتين.</li>
+  <li>شغّل <bdi dir="ltr">sqlmap</bdi> على الـ <bdi dir="ltr">lab</bdi>، وبعدها على الـ <bdi dir="ltr">safe</bdi>. دقيقتين.</li>
+  <li>اقفل بـ <span class="en" dir="ltr">python manage.py test</span> وطلّع ثمانية وخمسين اختبار ناجح. نص دقيقة.</li>
+</ol>
+<div class="tip">لو النت قطع في القاعة، المشروع كله شغال <bdi dir="ltr">offline</bdi>، لأن <bdi dir="ltr">Bootstrap</bdi> والخطوط والأيقونات كلها جوّه <span class="en" dir="ltr">static/vendor</span>.</div>
+
+<h2>١٠. حاجات تتأكد منها قبل التسليم</h2>
+<ul>
+  <li>غيّر الباسوردات التجريبية، وخلي <span class="en" dir="ltr">LAB_MODE=False</span> في ملف <span class="en" dir="ltr">.env</span>.</li>
+  <li>متكتبش <span class="en" dir="ltr">SECRET_KEY</span> الحقيقي في الكود، ومترفعش ملف <span class="en" dir="ltr">.env</span> على <bdi dir="ltr">GitHub</bdi>، لأنه موجود في <span class="en" dir="ltr">.gitignore</span>.</li>
+  <li>اعمل <span class="en" dir="ltr">git init</span> و<span class="en" dir="ltr">commit</span> وارفع على <bdi dir="ltr">GitHub</bdi>، لأنه مطلوب في المتطلبات.</li>
+  <li>خد الاسكرين شوتس من قائمة الـ <bdi dir="ltr">14</bdi> صورة اللي في ملف التوثيق.</li>
+</ul>
+</body>
+</html>

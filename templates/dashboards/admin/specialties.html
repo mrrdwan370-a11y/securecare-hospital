@@ -1,0 +1,34 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Specialties" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div><h1>{% trans "Medical specialties" %}</h1><div class="sub">{{ specialties|length }} record(s)</div></div>
+  <a href="{% url 'dashboards:staff_specialty_create' %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i>{% trans "New specialty" %}</a>
+</div>
+<form method="get" class="d-flex gap-2 mb-3">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Search by name" style="max-width:320px">
+  <button class="btn btn-outline-primary">{% trans "Search" %}</button>
+</form>
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>{% trans "English" %}</th><th>{% trans "Arabic" %}</th><th>{% trans "Icon" %}</th><th>{% trans "Doctors" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+    <tbody>
+      {% for specialty in specialties %}
+        <tr>
+          <td><strong>{{ specialty.display_name }}</strong><div class="meta">{{ specialty.slug }}</div></td>
+          <td class="arabic">{{ specialty.name_ar }}</td>
+          <td><i class="fa-solid {{ specialty.icon }} text-primary"></i> <span class="meta">{{ specialty.icon }}</span></td>
+          <td>{{ specialty.doctor_count }}</td>
+          <td>{% if specialty.is_active %}<span class="badge bg-success">{% trans "Active" %}</span>{% else %}<span class="badge bg-secondary">{% trans "Hidden" %}</span>{% endif %}</td>
+          <td class="d-flex gap-1">
+            <a href="{% url 'dashboards:staff_specialty_update' specialty.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Edit" %}</a>
+            <a href="{% url 'dashboards:staff_specialty_delete' specialty.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Delete" %}</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6"><div class="empty-state">{% trans "No specialties." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

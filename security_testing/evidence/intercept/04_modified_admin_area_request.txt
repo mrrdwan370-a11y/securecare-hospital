@@ -1,0 +1,7 @@
+GET http://127.0.0.1:8000/dashboard/staff/ HTTP/1.1
+Host: 127.0.0.1:8000
+User-Agent: ZAP-ManualRequest
+Accept: text/html,application/xhtml+xml
+Cookie: csrftoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl; sessionid=5zbln9xne7ngpgomvf3rh9w676i5vpt9
+Connection: close
+

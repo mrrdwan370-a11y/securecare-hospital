@@ -1,0 +1,58 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "My appointments" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "My appointments" %}</h1>
+    <div class="sub">{% trans "Only the appointments assigned to you are shown here." %}</div>
+  </div>
+</div>
+
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <select class="form-select" name="status" style="max-width:200px" data-autosubmit="1">
+    <option value="">{% trans "All statuses" %}</option>
+    <option value="pending" {% if status == "pending" %}selected{% endif %}>{% trans "Pending" %}</option>
+    <option value="approved" {% if status == "approved" %}selected{% endif %}>{% trans "Approved" %}</option>
+    <option value="rejected" {% if status == "rejected" %}selected{% endif %}>{% trans "Rejected" %}</option>
+    <option value="cancelled" {% if status == "cancelled" %}selected{% endif %}>{% trans "Cancelled" %}</option>
+    <option value="completed" {% if status == "completed" %}selected{% endif %}>{% trans "Completed" %}</option>
+  </select>
+  <input class="form-control" type="date" name="date" value="{{ day }}" style="max-width:200px">
+  <button class="btn btn-outline-primary" type="submit">{% trans "Filter" %}</button>
+</form>
+
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>#</th><th>{% trans "Patient" %}</th><th>{% trans "Date" %}</th><th>{% trans "Time" %}</th><th>{% trans "Reason" %}</th><th>{% trans "Status" %}</th><th>{% trans "Actions" %}</th></tr></thead>
+    <tbody>
+      {% for appointment in appointments %}
+        <tr>
+          <td>#{{ appointment.pk }}</td>
+          <td>{{ appointment.patient.display_name }}<div class="meta">{{ appointment.patient.email }}</div></td>
+          <td>{{ appointment.date|date:"d M Y" }}</td>
+          <td>{{ appointment.start_time|time:"h:i A" }}</td>
+          <td class="meta">{{ appointment.reason|truncatechars:60 }}</td>
+          <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+          <td>
+            <div class="d-flex gap-1">
+              {% if appointment.status == "pending" %}
+                <form method="post" action="{% url 'dashboards:doctor_appointment_action' appointment.pk 'approve' %}">{% csrf_token %}
+                  <button class="btn btn-sm btn-success" title="Approve" type="submit"><i class="fa-solid fa-check"></i></button></form>
+                <form method="post" action="{% url 'dashboards:doctor_appointment_action' appointment.pk 'reject' %}">{% csrf_token %}
+                  <button class="btn btn-sm btn-outline-danger" title="Reject" type="submit"><i class="fa-solid fa-xmark"></i></button></form>
+              {% elif appointment.status == "approved" %}
+                <form method="post" action="{% url 'dashboards:doctor_appointment_action' appointment.pk 'complete' %}">{% csrf_token %}
+                  <button class="btn btn-sm btn-outline-primary" title="Mark completed" type="submit"><i class="fa-solid fa-flag-checkered"></i></button></form>
+              {% else %}
+                <span class="meta">-</span>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7"><div class="empty-state"><i class="fa-regular fa-calendar"></i>{% trans "No appointments match this filter." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

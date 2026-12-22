@@ -1,0 +1,13 @@
+Found Java version 17.0.21.1
+Available memory: 1992 MB
+Using JVM args: -Xmx498m
+793 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/sandbox/.ZAP/config.xml
+955 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/sandbox/.ZAP/session
+957 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/sandbox/.ZAP/dirbuster
+959 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/sandbox/.ZAP/fuzzers
+959 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/sandbox/.ZAP/plugin
+Dec 22, 2026 3:22:27 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+No check for updates for over 3 month - add-ons may well be out of date
+Failed to start the main proxy: java.net.BindException Address already in use
+Terminating ZAP, unable to start the main proxy.

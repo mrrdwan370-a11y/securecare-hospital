@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="sc-dashboard">
+  <aside class="sc-sidebar">
+    <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2 mb-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="avatar" style="width:44px;height:44px;font-size:.95rem">{{ user.first_name|first }}{{ user.last_name|first }}</div>
+        <div>
+          <div class="text-white fw-semibold" style="font-size:.95rem">{{ user.display_name }}</div>
+          <div style="font-size:.75rem;color:#8fb3dd">{{ user.get_role_display }}</div>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-outline-light d-lg-none" type="button" data-bs-toggle="collapse"
+              data-bs-target="#sideLinks" aria-controls="sideLinks" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="side-links collapse d-lg-block" id="sideLinks">
+
+    {% if user.is_administrator %}
+      <div class="side-title">{% trans "Overview" %}</div>
+      <a href="{% url 'dashboards:staff' %}"><i class="fa-solid fa-gauge-high"></i>{% trans "Dashboard" %}</a>
+      <div class="side-title">{% trans "Management" %}</div>
+      <a href="{% url 'dashboards:staff_patients' %}"><i class="fa-solid fa-users"></i>{% trans "Patients" %}</a>
+      <a href="{% url 'dashboards:staff_doctors' %}"><i class="fa-solid fa-user-doctor"></i>{% trans "Doctors" %}</a>
+      <a href="{% url 'dashboards:staff_specialties' %}"><i class="fa-solid fa-stethoscope"></i>{% trans "Specialties" %}</a>
+      <a href="{% url 'dashboards:staff_schedules' %}"><i class="fa-regular fa-calendar-days"></i>{% trans "Schedules" %}</a>
+      <a href="{% url 'dashboards:staff_time_off' %}"><i class="fa-solid fa-plane-departure"></i>{% trans "Doctor time off" %}</a>
+      <a href="{% url 'dashboards:staff_holidays' %}"><i class="fa-solid fa-umbrella-beach"></i>{% trans "Holidays" %}</a>
+      <a href="{% url 'dashboards:staff_appointments' %}"><i class="fa-solid fa-calendar-check"></i>{% trans "Appointments" %}</a>
+      <div class="side-title">{% trans "Security" %}</div>
+      <a href="{% url 'dashboards:staff_logs' %}"><i class="fa-solid fa-clipboard-list"></i>{% trans "Activity log" %}</a>
+      <a href="/django-admin/"><i class="fa-solid fa-toolbox"></i>{% trans "Django admin" %}</a>
+    {% elif user.is_doctor %}
+      <div class="side-title">{% trans "Doctor area" %}</div>
+      <a href="{% url 'dashboards:doctor' %}"><i class="fa-solid fa-gauge-high"></i>{% trans "Dashboard" %}</a>
+      <a href="{% url 'dashboards:doctor_appointments' %}"><i class="fa-solid fa-calendar-check"></i>{% trans "Appointments" %}</a>
+      <a href="{% url 'dashboards:doctor_appointments' %}?status=pending"><i class="fa-solid fa-hourglass-half"></i>{% trans "Pending requests" %}</a>
+      <a href="{% url 'dashboards:doctor_schedule' %}"><i class="fa-regular fa-calendar-days"></i>{% trans "My schedule" %}</a>
+    {% else %}
+      <div class="side-title">{% trans "Patient area" %}</div>
+      <a href="{% url 'dashboards:patient' %}"><i class="fa-solid fa-gauge-high"></i>{% trans "Dashboard" %}</a>
+      <a href="{% url 'appointments:my_appointments' %}"><i class="fa-solid fa-calendar-check"></i>{% trans "My appointments" %}</a>
+      <a href="{% url 'hospital:specialty_list' %}"><i class="fa-solid fa-stethoscope"></i>{% trans "Book new appointment" %}</a>
+      <a href="{% url 'hospital:doctor_list' %}"><i class="fa-solid fa-user-doctor"></i>{% trans "Find a doctor" %}</a>
+    {% endif %}
+
+    <div class="side-title">{% trans "Account" %}</div>
+    {% if user.is_patient %}<a href="{% url 'accounts:profile' %}"><i class="fa-regular fa-user"></i>{% trans "My profile" %}</a>{% endif %}
+    <a href="{% url 'core:home' %}"><i class="fa-solid fa-house"></i>{% trans "Public website" %}</a>
+    <form method="post" action="{% url 'accounts:logout' %}" class="px-2 mt-2">
+      {% csrf_token %}
+      <button class="btn btn-sm btn-outline-light w-100" type="submit"><i class="fa-solid fa-right-from-bracket me-1"></i>{% trans "Log out" %}</button>
+    </form>
+    </div>
+  </aside>
+
+  <section class="sc-main">
+    {% block dashboard %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Doctor dashboard" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div>
+    <h1>{{ doctor.full_name }}</h1>
+    <div class="sub">{{ doctor.specialty.display_name }} &middot; {{ doctor.clinic }} &middot; {{ doctor.qualification }}</div>
+  </div>
+  <a href="{% url 'dashboards:doctor_appointments' %}?status=pending" class="btn btn-primary">
+    <i class="fa-solid fa-hourglass-half me-2"></i>{% blocktrans count counter=stats.pending %}{{ counter }} pending request{% plural %}{{ counter }} pending requests{% endblocktrans %}
+  </a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Today" %}</div><div class="stat-value">{{ stats.today }}</div></div><div class="stat-icon"><i class="fa-regular fa-calendar"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Pending" %}</div><div class="stat-value">{{ stats.pending }}</div></div><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Approved" %}</div><div class="stat-value">{{ stats.approved }}</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Completed" %}</div><div class="stat-value">{{ stats.completed }}</div></div><div class="stat-icon"><i class="fa-solid fa-flag-checkered"></i></div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="sc-card mb-4">
+      <h5 class="mb-3">{% trans "Today's list" %}</h5>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>{% trans "Time" %}</th><th>{% trans "Patient" %}</th><th>{% trans "Reason" %}</th><th>{% trans "Status" %}</th></tr></thead>
+          <tbody>
+            {% for appointment in today_list %}
+              <tr>
+                <td>{{ appointment.start_time|time:"h:i A" }}</td>
+                <td>{{ appointment.patient.display_name }}</td>
+                <td class="meta">{{ appointment.reason|truncatechars:48 }}</td>
+                <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty-state"><i class="fa-regular fa-calendar"></i>{% trans "No appointments today." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">{% trans "Pending requests" %}</h5>
+        <a href="{% url 'dashboards:doctor_appointments' %}" class="btn btn-sm btn-outline-primary">{% trans "All appointments" %}</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Patient" %}</th><th>{% trans "Time" %}</th><th>{% trans "Actions" %}</th></tr></thead>
+          <tbody>
+            {% for appointment in pending %}
+              <tr>
+                <td>{{ appointment.date|date:"d M Y" }}</td>
+                <td>{{ appointment.patient.display_name }}</td>
+                <td>{{ appointment.start_time|time:"h:i A" }}</td>
+                <td class="d-flex gap-1">
+                  <form method="post" action="{% url 'dashboards:doctor_appointment_action' appointment.pk 'approve' %}">{% csrf_token %}
+                    <button class="btn btn-sm btn-success" type="submit"><i class="fa-solid fa-check"></i></button></form>
+                  <form method="post" action="{% url 'dashboards:doctor_appointment_action' appointment.pk 'reject' %}">{% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-xmark"></i></button></form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty-state"><i class="fa-regular fa-circle-check"></i>{% trans "No pending requests." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="sc-card mb-4">
+      <h6 class="mb-3">{% trans "Weekly schedule" %}</h6>
+      <ul class="list-unstyled mb-0">
+        {% for schedule in schedules %}
+          <li class="d-flex justify-content-between border-bottom py-2">
+            <span><strong>{{ schedule.get_day_of_week_display }}</strong> <span class="meta arabic">{{ schedule.day_ar }}</span></span>
+            <span class="meta">{{ schedule.start_time|time:"h:i A" }} - {{ schedule.end_time|time:"h:i A" }}</span>
+          </li>
+        {% empty %}
+          <li class="meta">{% trans "No schedule assigned yet. Contact the administration." %}</li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'dashboards:doctor_schedule' %}" class="btn btn-sm btn-outline-primary w-100 mt-3">{% trans "Open my schedule" %}</a>
+    </div>
+
+    <div class="sc-card">
+      <h6 class="mb-3">{% trans "Next appointments" %}</h6>
+      <ul class="list-unstyled mb-0">
+        {% for appointment in upcoming %}
+          <li class="mb-2 pb-2 border-bottom">
+            <strong>{{ appointment.date|date:"d M" }} - {{ appointment.start_time|time:"h:i A" }}</strong>
+            <div class="meta">{{ appointment.patient.display_name }} &middot; {{ appointment.get_status_display }}</div>
+          </li>
+        {% empty %}
+          <li class="meta">{% trans "Nothing scheduled yet." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+POST http://127.0.0.1:8000/appointments/4/cancel/ HTTP/1.1
+Host: 127.0.0.1:8000
+User-Agent: ZAP-ManualRequest
+Accept: text/html,application/xhtml+xml
+Cookie: csrftoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl; sessionid=5zbln9xne7ngpgomvf3rh9w676i5vpt9
+Referer: http://127.0.0.1:8000/appointments/4/
+Origin: http://127.0.0.1:8000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 52
+Connection: close
+
+csrfmiddlewaretoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl

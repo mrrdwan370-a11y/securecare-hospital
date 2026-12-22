@@ -1,0 +1,60 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "My schedule" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "My schedule" %}</h1>
+    <div class="sub">{% trans "Your weekly working windows are set by the hospital administration." %}</div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="sc-card">
+      <h5 class="mb-3">{% trans "Weekly view" %}</h5>
+      {% for day, day_ar, items in ordered %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between">
+            <strong>{{ day_ar }} - {% for item in items %}{{ item.get_day_of_week_display }}{% if not forloop.last %} / {% endif %}{% endfor %}</strong>
+          </div>
+          {% for item in items %}
+            <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+              <span class="meta"><i class="fa-regular fa-clock me-2"></i>{{ item.start_time|time:"h:i A" }} - {{ item.end_time|time:"h:i A" }}</span>
+              <span class="meta">{{ item.slot_duration }} min &middot; max {{ item.max_appointments }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% empty %}
+        <div class="empty-state"><i class="fa-regular fa-calendar-xmark"></i>{% trans "No schedule has been assigned to you yet." %}</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="sc-card mb-4">
+      <h6 class="mb-3">{% trans "My time off" %}</h6>
+      <ul class="list-unstyled mb-0">
+        {% for entry in time_off %}
+          <li class="mb-2 pb-2 border-bottom">
+            <strong>{{ entry.start_date|date:"d M Y" }}{% if entry.end_date != entry.start_date %} - {{ entry.end_date|date:"d M Y" }}{% endif %}</strong>
+            <div class="meta">{{ entry.get_kind_display }}{% if entry.note %} &middot; {{ entry.note }}{% endif %}</div>
+          </li>
+        {% empty %}
+          <li class="meta">{% trans "No time off recorded." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="sc-card">
+      <h6 class="mb-3">{% trans "Upcoming hospital holidays" %}</h6>
+      <ul class="list-unstyled mb-0">
+        {% for holiday in holidays %}
+          <li class="d-flex justify-content-between border-bottom py-2">
+            <span>{{ holiday.name_en }}</span><span class="meta">{{ holiday.date|date:"d M Y" }}</span>
+          </li>
+        {% empty %}
+          <li class="meta">{% trans "No holidays scheduled." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Patient dashboard" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div>
+    <h1>{% blocktrans with name=user.display_name %}Welcome back, {{ name }}{% endblocktrans %}</h1>
+    <div class="sub">{% trans "Here is what is happening with your appointments." %}</div>
+  </div>
+  <a href="{% url 'hospital:specialty_list' %}" class="btn btn-primary"><i class="fa-solid fa-calendar-plus me-2"></i>{% trans "Book new appointment" %}</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Total" %}</div><div class="stat-value">{{ stats.total }}</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Pending" %}</div><div class="stat-value">{{ stats.pending }}</div></div><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Approved" %}</div><div class="stat-value">{{ stats.approved }}</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Completed" %}</div><div class="stat-value">{{ stats.completed }}</div></div><div class="stat-icon"><i class="fa-solid fa-flag-checkered"></i></div></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="sc-card mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">{% trans "Upcoming appointments" %}</h5>
+        <a href="{% url 'appointments:my_appointments' %}" class="btn btn-sm btn-outline-primary">{% trans "View all" %}</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>{% trans "Doctor" %}</th><th>{% trans "Date" %}</th><th>{% trans "Time" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for appointment in upcoming %}
+              <tr>
+                <td>{{ appointment.doctor.full_name }}<div class="meta">{{ appointment.doctor.specialty.display_name }}</div></td>
+                <td>{{ appointment.date|date:"d M Y" }}</td>
+                <td>{{ appointment.start_time|time:"h:i A" }}</td>
+                <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+                <td><a href="{% url 'appointments:detail' appointment.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Open" %}</a></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5"><div class="empty-state"><i class="fa-regular fa-calendar"></i>{% trans "No upcoming appointments." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <h5 class="mb-3">{% trans "Previous appointments" %}</h5>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>{% trans "Doctor" %}</th><th>{% trans "Date" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for appointment in past %}
+              <tr>
+                <td>{{ appointment.doctor.full_name }}</td>
+                <td>{{ appointment.date|date:"d M Y" }}</td>
+                <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+                <td><a href="{% url 'appointments:detail' appointment.pk %}" class="btn btn-sm btn-outline-secondary">{% trans "Open" %}</a></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty-state"><i class="fa-regular fa-clock"></i>{% trans "Nothing in your history yet." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="sc-card mb-4">
+      <h6 class="mb-3">{% trans "My profile" %}</h6>
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="avatar">{{ user.first_name|first }}{{ user.last_name|first }}</div>
+        <div>
+          <strong>{{ user.display_name }}</strong>
+          <div class="meta">{{ user.email }}</div>
+          <div class="meta">{% if user.phone %}{{ user.phone }}{% else %}{% trans "No phone saved" %}{% endif %}</div>
+        </div>
+      </div>
+      <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline-primary w-100">{% trans "Edit profile" %}</a>
+    </div>
+    <div class="sc-card">
+      <h6 class="mb-2"><i class="fa-regular fa-bell me-2 text-primary"></i>{% trans "Notifications" %}</h6>
+      <ul class="list-unstyled meta mb-0">
+        {% for appointment in upcoming %}
+          <li class="mb-2"><i class="fa-solid fa-circle me-2" style="font-size:.4rem;vertical-align:middle;color:#2b8ce8"></i>
+            {{ appointment.doctor.full_name }} {% trans "on" %} {{ appointment.date|date:"d M" }} {% trans "at" %} {{ appointment.start_time|time:"h:i A" }} - {{ appointment.get_status_display }}</li>
+        {% empty %}
+          <li>{% trans "No new notifications." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Contact" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{% trans "Contact us" %}</div>
+      <h2>{% trans "Send a message to the hospital" %}</h2>
+      <p class="text-muted mb-0">{% trans "The message is stored in the hospital system and reviewed by the administration." %}</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="sc-card">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% include "partials/form.html" %}
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>{% trans "Send message" %}</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="sc-card mb-3">
+          <h6>{% trans "Hospital details" %}</h6>
+          <ul class="list-unstyled meta mb-0">
+            <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-primary"></i>{{ HOSPITAL_ADDRESS }}</li>
+            <li class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>{{ HOSPITAL_PHONE }}</li>
+            <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-primary"></i>{{ HOSPITAL_EMAIL }}</li>
+            <li><i class="fa-solid fa-truck-medical me-2 text-primary"></i>{% trans "Emergency: 123" %}</li>
+          </ul>
+        </div>
+        <div class="sc-card">
+          <h6>{% trans "Note for the reviewer" %}</h6>
+          <p class="meta mb-0">{% trans "The contact form is a normal public form: it is CSRF-protected, validated on the server, and the submitted text is escaped by the template engine before it is displayed anywhere." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

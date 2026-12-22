@@ -1,0 +1,31 @@
+{
+  "tool": "OWASP ZAP 2.17.1 manual request (core/action/sendRequest)",
+  "target": "http://127.0.0.1:8000",
+  "zap_history_messages": "20",
+  "cases": [
+    {
+      "file": "01_baseline_own.txt",
+      "note": "patient opens their own appointment 1",
+      "status_line": "HTTP/1.1 200 OK",
+      "rtt_ms": "19"
+    },
+    {
+      "file": "02_modified_other_patient.txt",
+      "note": "same request, appointment id changed to 4 (another patient)",
+      "status_line": "HTTP/1.1 403 Forbidden",
+      "rtt_ms": "25"
+    },
+    {
+      "file": "03_modified_cancel_other_patient.txt",
+      "note": "patient posts a cancel for another patient's appointment 4",
+      "status_line": "HTTP/1.1 302 Found",
+      "rtt_ms": "25"
+    },
+    {
+      "file": "04_modified_admin_area.txt",
+      "note": "patient session requesting the administrator dashboard",
+      "status_line": "HTTP/1.1 403 Forbidden",
+      "rtt_ms": "31"
+    }
+  ]
+}

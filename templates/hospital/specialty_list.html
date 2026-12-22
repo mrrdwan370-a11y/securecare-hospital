@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Medical specialties" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{% trans "Departments" %}</div>
+      <h2>{% trans "Medical specialties" %}</h2>
+      <p class="text-muted mb-0">{% trans "Ten departments, each with its own consultants. Data comes from the database." %}</p>
+    </div>
+    <div class="row g-4">
+      {% for specialty in specialties %}
+        <div class="col-md-6 col-lg-4">
+          <div class="sc-card h-100">
+            <div class="d-flex align-items-start gap-3">
+              <div class="spec-icon" style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--sc-blue-100);color:var(--sc-blue-700);font-size:1.2rem">
+                <i class="fa-solid {{ specialty.icon }}"></i>
+              </div>
+              <div>
+                <h5 class="mb-0">{{ specialty.display_name }}</h5>
+                <div class="arabic text-muted">{{ specialty.name_ar }}</div>
+              </div>
+            </div>
+            <p class="meta mt-3 mb-3">{{ specialty.description_en|default:"Consultation and follow-up care." }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge badge-soft"><i class="fa-solid fa-user-doctor me-1"></i>{{ specialty.doctor_count }} doctor{{ specialty.doctor_count|pluralize }}</span>
+              <a href="{% url 'hospital:specialty_detail' specialty.slug %}" class="btn btn-sm btn-outline-primary">{% trans "View doctors" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12"><div class="empty-state"><i class="fa-regular fa-folder-open"></i>{% trans "No specialties have been added yet." %}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

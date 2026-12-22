@@ -1,0 +1,101 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% load ui %}
+{% block title %}{% trans "Administrator dashboard" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div>
+    <h1>{% trans "Administrator dashboard" %}</h1>
+    <div class="sub">{% trans "Full overview of the hospital activity." %}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'dashboards:staff_doctor_create' %}" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-user-plus me-1"></i>{% trans "New doctor" %}</a>
+    <a href="{% url 'dashboards:staff_specialty_create' %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i>{% trans "New specialty" %}</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Patients" %}</div><div class="stat-value">{{ stats.patients }}</div></div><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Doctors" %}</div><div class="stat-value">{{ stats.doctors }}</div></div><div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Specialties" %}</div><div class="stat-value">{{ stats.specialties }}</div></div><div class="stat-icon"><i class="fa-solid fa-stethoscope"></i></div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div><div class="stat-label">{% trans "Appointments" %}</div><div class="stat-value">{{ stats.appointments }}</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div></div></div></div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">{% trans "Pending" %}</div><div class="stat-value text-warning">{{ stats.pending }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">{% trans "Approved" %}</div><div class="stat-value text-success">{{ stats.approved }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">{% trans "Completed" %}</div><div class="stat-value text-info">{{ stats.completed }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">{% trans "Today" %}</div><div class="stat-value">{{ stats.today }}</div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="sc-card mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">{% trans "Latest appointments" %}</h5>
+        <a href="{% url 'dashboards:staff_appointments' %}" class="btn btn-sm btn-outline-primary">{% trans "Manage all" %}</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Patient" %}</th><th>{% trans "Doctor" %}</th><th>{% trans "Status" %}</th></tr></thead>
+          <tbody>
+            {% for appointment in recent_appointments %}
+              <tr>
+                <td>{{ appointment.date|date:"d M" }} {{ appointment.start_time|time:"h:i A" }}</td>
+                <td>{{ appointment.patient.display_name }}</td>
+                <td>{{ appointment.doctor.full_name }}</td>
+                <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty-state">{% trans "No appointments yet." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <h5 class="mb-3">{% trans "Pending approval" %}</h5>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Patient" %}</th><th>{% trans "Doctor" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for appointment in pending_requests %}
+              <tr>
+                <td>{{ appointment.date|date:"d M Y" }}</td>
+                <td>{{ appointment.patient.display_name }}</td>
+                <td>{{ appointment.doctor.full_name }}</td>
+                <td><a href="{% url 'dashboards:staff_appointments' %}?status=pending" class="btn btn-sm btn-outline-primary">{% trans "Review" %}</a></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty-state">{% trans "Nothing pending." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="sc-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0">{% trans "System activity" %}</h6>
+        <a href="{% url 'dashboards:staff_logs' %}" class="btn btn-sm btn-outline-primary">{% trans "Full log" %}</a>
+      </div>
+      <ul class="list-unstyled mb-0">
+        {% for entry in recent_logs %}
+          <li class="mb-2 pb-2 border-bottom">
+            <div class="d-flex justify-content-between">
+              <strong style="font-size:.86rem">{{ entry.action|audit_action }}</strong>
+              <span class="meta">{{ entry.created_at|date:"d M H:i" }}</span>
+            </div>
+            <div class="meta">{{ entry.description|audit_text|truncatechars:80 }}</div>
+            <div class="meta">{{ entry.username_snapshot|audit_user }} &middot; {{ entry.ip_address|default:"-" }}</div>
+          </li>
+        {% empty %}
+          <li class="meta">{% trans "No activity recorded yet." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Holidays" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div><h1>{% trans "Hospital holidays" %}</h1><div class="sub">{% trans "No appointments are allowed on an active holiday." %}</div></div>
+  <a href="{% url 'dashboards:staff_holiday_create' %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i>{% trans "New holiday" %}</a>
+</div>
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Name (EN)" %}</th><th>{% trans "Name (AR)" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+    <tbody>
+      {% for holiday in holidays %}
+        <tr>
+          <td>{{ holiday.date|date:"d M Y" }}</td>
+          <td>{{ holiday.name_en }}</td>
+          <td class="arabic">{{ holiday.name_ar }}</td>
+          <td>{% if holiday.is_active %}<span class="badge bg-success">{% trans "Active" %}</span>{% else %}<span class="badge bg-secondary">{% trans "Inactive" %}</span>{% endif %}</td>
+          <td class="d-flex gap-1">
+            <a href="{% url 'dashboards:staff_holiday_update' holiday.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Edit" %}</a>
+            <a href="{% url 'dashboards:staff_holiday_delete' holiday.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Delete" %}</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5"><div class="empty-state">{% trans "No holidays." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

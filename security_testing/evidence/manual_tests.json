@@ -1,0 +1,72 @@
+[
+  {
+    "id": "T1",
+    "title": "Anonymous user opens /dashboard/patient/",
+    "expected": "bounced to the login page",
+    "observed": "final HTTP 200; login form shown: True",
+    "result": "PASS"
+  },
+  {
+    "id": "T2",
+    "title": "Session cookie flags after a real login",
+    "expected": "HttpOnly, SameSite=Lax",
+    "observed": "HttpOnly=True Secure=False SameSite=Lax; dashboard HTTP 200",
+    "result": "PASS"
+  },
+  {
+    "id": "T3",
+    "title": "IDOR: salma.patient opens appointment #3 owned by omar.patient",
+    "expected": "403 Forbidden",
+    "observed": "HTTP 403",
+    "result": "PASS"
+  },
+  {
+    "id": "T4",
+    "title": "Doctor opens the administrator dashboard",
+    "expected": "403 Forbidden",
+    "observed": "HTTP 403",
+    "result": "PASS"
+  },
+  {
+    "id": "T5",
+    "title": "Booking POST without a CSRF token",
+    "expected": "403 Forbidden",
+    "observed": "HTTP 403",
+    "result": "PASS"
+  },
+  {
+    "id": "T6",
+    "title": "SQL injection payload in the login form",
+    "expected": "login refused",
+    "observed": "HTTP 200; still on the login page with an error: True",
+    "result": "PASS"
+  },
+  {
+    "id": "T7",
+    "title": "Stored XSS payload in the appointment reason",
+    "expected": "payload escaped, never executed",
+    "observed": "page contains raw <script>: False; contains escaped form: True",
+    "result": "PASS"
+  },
+  {
+    "id": "T8",
+    "title": "Five failed logins, then the correct password",
+    "expected": "account temporarily locked",
+    "observed": "page says locked: True",
+    "result": "PASS"
+  },
+  {
+    "id": "T9",
+    "title": "Booking a slot outside the doctor's working hours",
+    "expected": "refused, no row created",
+    "observed": "appointments before=11 after=11; message shown: True",
+    "result": "PASS"
+  },
+  {
+    "id": "T10",
+    "title": "Security headers on the home page",
+    "expected": "all present",
+    "observed": "5/5 present: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy; Server header = SecureCare",
+    "result": "PASS"
+  }
+]

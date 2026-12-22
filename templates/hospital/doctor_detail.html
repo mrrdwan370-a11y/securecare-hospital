@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% load i18n %}{% get_current_language as LANGUAGE_CODE %}
+{% block title %}{{ doctor.full_name }} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">{% trans "Home" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'hospital:doctor_list' %}">{% trans "Doctors" %}</a></li>
+        <li class="breadcrumb-item active">{{ doctor.full_name }}</li>
+      </ol>
+    </nav>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="sc-card">
+          <div class="text-center">
+            {% if doctor.photo %}
+              <img src="{{ doctor.photo.url }}" class="avatar avatar-lg mx-auto" alt="{{ doctor.full_name }}">
+            {% else %}
+              <div class="avatar avatar-lg mx-auto">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>
+            {% endif %}
+            <h4 class="mt-3 mb-1">{{ doctor.full_name }}</h4>
+            <div class="meta">{{ doctor.specialty.name_en }} &middot; <span class="arabic">{{ doctor.specialty.name_ar }}</span></div>
+            <span class="badge badge-soft mt-2">{{ doctor.qualification }}</span>
+          </div>
+          <hr>
+          <ul class="list-unstyled meta mb-0">
+            <li class="mb-2"><i class="fa-solid fa-briefcase-medical me-2 text-primary"></i>{% blocktrans count counter=doctor.years_experience %}{{ counter }} year of experience{% plural %}{{ counter }} years of experience{% endblocktrans %}</li>
+            <li class="mb-2"><i class="fa-solid fa-building-user me-2 text-primary"></i>{{ doctor.clinic }}</li>
+            <li class="mb-2"><i class="fa-solid fa-money-bill-wave me-2 text-primary"></i>Consultation fee: {{ doctor.consultation_fee }} EGP</li>
+            {% if doctor.phone %}<li class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>{{ doctor.phone }}</li>{% endif %}
+            {% if doctor.email %}<li class="mb-2"><i class="fa-solid fa-envelope me-2 text-primary"></i>{{ doctor.email }}</li>{% endif %}
+            <li><i class="fa-solid fa-circle-check me-2 text-success"></i>{% trans "Accepting appointments" %}</li>
+          </ul>
+          <div class="d-grid mt-3">
+            <a href="{% url 'appointments:book' doctor.pk %}" class="btn btn-primary">
+              <i class="fa-solid fa-calendar-plus me-2"></i>{% trans "Book an appointment" %}</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="sc-card mb-4">
+          <h5 class="mb-2">{% trans "About the doctor" %}</h5>
+          <p class="text-muted mb-0">{% if LANGUAGE_CODE == "ar" and doctor.bio_ar %}{{ doctor.bio_ar }}{% elif doctor.bio %}{{ doctor.bio }}{% else %}{% trans "Profile details are being updated." %}{% endif %}</p>
+        </div>
+        <div class="sc-card">
+          <h5 class="mb-3">{% trans "Weekly schedule" %}</h5>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr><th>{% trans "Day" %}</th><th>{% trans "Working hours" %}</th><th>{% trans "Slot" %}</th><th>{% trans "Max appointments" %}</th></tr>
+              </thead>
+              <tbody>
+                {% for schedule in schedules %}
+                  <tr>
+                    <td><strong>{{ schedule.get_day_of_week_display }}</strong> <span class="meta arabic">{{ schedule.day_ar }}</span></td>
+                    <td>{{ schedule.start_time|time:"h:i A" }} - {{ schedule.end_time|time:"h:i A" }}</td>
+                    <td>{{ schedule.slot_duration }} min</td>
+                    <td>{{ schedule.max_appointments }}</td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="4" class="text-muted">{% trans "No published working hours yet." %}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

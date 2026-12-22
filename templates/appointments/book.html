@@ -1,0 +1,95 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Book with" %} {{ doctor.full_name }} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'hospital:specialty_list' %}">{% trans "Specialties" %}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'hospital:specialty_detail' doctor.specialty.slug %}">{{ doctor.specialty.display_name }}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'hospital:doctor_detail' doctor.pk %}">{{ doctor.full_name }}</a></li>
+        <li class="breadcrumb-item active">{% trans "Book" %}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="sc-card">
+          <div class="doctor-head">
+            {% if doctor.photo %}<img src="{{ doctor.photo.url }}" class="avatar" alt="{{ doctor.full_name }}">
+            {% else %}<div class="avatar">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>{% endif %}
+            <div>
+              <h6 class="mb-0">{{ doctor.full_name }}</h6>
+              <div class="meta">{{ doctor.specialty.display_name }}</div>
+              <div class="meta">{{ doctor.clinic }}</div>
+            </div>
+          </div>
+          <hr>
+          <ul class="list-unstyled meta mb-0">
+            <li class="mb-2"><i class="fa-solid fa-money-bill-wave me-2 text-primary"></i>{% trans "Fee" %} {{ doctor.consultation_fee }} EGP</li>
+            <li class="mb-2"><i class="fa-regular fa-clock me-2 text-primary"></i>{% trans "Slot length from the doctor's schedule" %}</li>
+            <li><i class="fa-solid fa-shield-halved me-2 text-primary"></i>{% trans "Status starts as" %}<strong>{% trans "Pending" %}</strong>{% trans "until the doctor approves" %}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="sc-card">
+          <h5 class="mb-3">{% trans "1. Choose a day" %}</h5>
+          <div class="day-strip mb-4">
+            {% for d, free in days %}
+              <a href="?date={{ d|date:'Y-m-d' }}"
+                 class="day-chip {% if d == day %}active{% endif %} {% if free == 0 %}empty{% endif %}">
+                <div class="dow">{{ d|date:"D" }}</div>
+                <div class="dom">{{ d|date:"d M" }}</div>
+                <div class="free">{% if free %}{% blocktrans with count=free %}{{ count }} free{% endblocktrans %}{% else %}{% trans "closed" %}{% endif %}</div>
+              </a>
+            {% endfor %}
+          </div>
+
+          <h5 class="mb-3">{% trans "2. Choose a time" %}</h5>
+          {% if blocked == "holiday" %}
+            <div class="alert alert-warning"><i class="fa-solid fa-circle-info me-2"></i>{% blocktrans with day=day|date:"d M Y" %}The hospital is closed on {{ day }} (public holiday). Please pick another day.{% endblocktrans %}</div>
+          {% elif blocked == "time_off" %}
+            <div class="alert alert-warning"><i class="fa-solid fa-circle-info me-2"></i>{% blocktrans with day=day|date:"d M Y" %}The doctor is on leave on {{ day }}. Please pick another day.{% endblocktrans %}</div>
+          {% elif not slots %}
+            <div class="alert alert-warning"><i class="fa-solid fa-circle-info me-2"></i>{% blocktrans with day=day|date:"d M Y" %}No free slots on {{ day }}. Try another day above.{% endblocktrans %}</div>
+          {% endif %}
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+
+            {% if slots %}
+              <div class="slot-grid mb-2">
+                {% for radio in form.start_time %}
+                  <div class="slot-option">
+                    {{ radio.tag }}
+                    <label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+              {% for error in form.start_time.errors %}
+                <div class="text-danger small mb-2"><i class="fa-solid fa-circle-exclamation me-1"></i>{{ error }}</div>
+              {% endfor %}
+
+              <h5 class="mb-2 mt-4">{% trans "3. Reason for the visit" %}</h5>
+              {{ form.reason }}
+              {% for error in form.reason.errors %}
+                <div class="text-danger small mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>{{ error }}</div>
+              {% endfor %}
+              {% if form.non_field_errors %}
+                <div class="alert alert-danger mt-3">{{ form.non_field_errors }}</div>
+              {% endif %}
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="meta"><i class="fa-solid fa-lock me-1"></i>{% trans "Every booking is validated again on the server." %}</span>
+                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-calendar-check me-2"></i>{% trans "Confirm booking" %}</button>
+              </div>
+            {% endif %}
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

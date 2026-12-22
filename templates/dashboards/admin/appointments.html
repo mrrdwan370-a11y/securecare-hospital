@@ -1,0 +1,55 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Appointments" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div><h1>{% trans "Appointment bookings" %}</h1><div class="sub">{{ page_obj.paginator.count }} record(s)</div></div>
+</div>
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Patient or doctor" style="max-width:240px">
+  <select class="form-select" name="status" style="max-width:180px">
+    <option value="">{% trans "All statuses" %}</option>
+    {% for value, label in statuses %}<option value="{{ value }}" {% if value == current_status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <select class="form-select" name="doctor" style="max-width:220px">
+    <option value="">{% trans "All doctors" %}</option>
+    {% for doctor in doctors %}<option value="{{ doctor.pk }}" {% if doctor.pk|stringformat:"s" == selected_doctor %}selected{% endif %}>{{ doctor.full_name }}</option>{% endfor %}
+  </select>
+  <input class="form-control" type="date" name="date" value="{{ day }}" style="max-width:180px">
+  <button class="btn btn-outline-primary">{% trans "Filter" %}</button>
+</form>
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>#</th><th>{% trans "Date" %}</th><th>{% trans "Time" %}</th><th>{% trans "Patient" %}</th><th>{% trans "Doctor" %}</th><th>{% trans "Status" %}</th><th>{% trans "Change status" %}</th></tr></thead>
+    <tbody>
+      {% for appointment in appointments %}
+        <tr>
+          <td>#{{ appointment.pk }}</td>
+          <td>{{ appointment.date|date:"d M Y" }}</td>
+          <td>{{ appointment.start_time|time:"h:i A" }}</td>
+          <td>{{ appointment.patient.display_name }}</td>
+          <td>{{ appointment.doctor.full_name }}<div class="meta">{{ appointment.doctor.specialty.display_name }}</div></td>
+          <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+          <td>
+            <form method="post" action="{% url 'dashboards:staff_appointment_status' appointment.pk %}" class="d-flex gap-1">
+              {% csrf_token %}
+              <select class="form-select form-select-sm" name="status" style="max-width:130px">
+                {% for value, label in statuses %}<option value="{{ value }}" {% if value == appointment.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+              </select>
+              <button class="btn btn-sm btn-outline-primary" type="submit">{% trans "Set" %}</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7"><div class="empty-state">{% trans "No appointments match this filter." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+  <nav class="mt-3"><ul class="pagination">
+    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "Previous" %}</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "Next" %}</a></li>{% endif %}
+  </ul></nav>
+{% endif %}
+{% endblock %}

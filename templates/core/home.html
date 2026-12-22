@@ -1,0 +1,185 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ HOSPITAL_NAME }} - {% trans "Book your appointment online" %}{% endblock %}
+{% block content %}
+
+<section class="sc-hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="hero-badge"><i class="fa-solid fa-shield-halved"></i>{% trans "Secure appointment booking" %}</span>
+        <h1 class="mt-3">{% trans "Care you can trust, booked in a minute." %}</h1>
+        <p class="lead mt-3">{% trans "SecureCare Hospital brings consultants from ten specialties together in one place. Choose your specialty, pick a doctor, see the real free slots and confirm your visit." %}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{% url 'hospital:specialty_list' %}" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-calendar-plus me-2"></i>{% trans "Book an appointment" %}</a>
+          <a href="{% url 'hospital:doctor_list' %}" class="btn btn-outline-primary btn-lg">
+            <i class="fa-solid fa-user-doctor me-2"></i>{% trans "Meet the doctors" %}</a>
+        </div>
+        <p class="small text-muted mt-3 mb-0">
+          <i class="fa-solid fa-lock me-1"></i>{% trans "Your data is protected: encrypted passwords, role-based access and audit logging." %}</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="sc-hero-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong class="text-primary-emphasis">{% trans "Today at SecureCare" %}</strong>
+            <span class="badge badge-soft">{% trans "Live" %}</span>
+          </div>
+          <div class="mini-row">
+            <div class="mini-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <div><strong>{% trans "Specialist clinics" %}</strong><div class="meta">{% trans "Cardiology, neurology, pediatrics and more" %}</div></div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-icon"><i class="fa-regular fa-clock"></i></div>
+            <div><strong>{% trans "Real free slots" %}</strong><div class="meta">{% trans "Availability comes straight from each doctor's schedule" %}</div></div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-icon"><i class="fa-solid fa-shield-heart"></i></div>
+            <div><strong>{% trans "No double booking" %}</strong><div class="meta">{% trans "Checked on the server and in the database" %}</div></div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div><strong>{% trans "Emergency 24/7" %}</strong><div class="meta">{% trans "Call 123 at any time" %}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{% trans "About the hospital" %}</div>
+      <h2>{% trans "A modern hospital built around the patient" %}</h2>
+      <p class="text-muted mb-0">{% trans "SecureCare Hospital is a fictional hospital created for a university cybersecurity project. It offers medical consultations, doctor scheduling and appointment booking for three roles: patient, doctor and administrator." %}</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="sc-card h-100">
+          <div class="mini-icon mb-3" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--sc-blue-100);color:var(--sc-blue-700)"><i class="fa-solid fa-stethoscope"></i></div>
+          <h6>{% trans "Consultations" %}</h6>
+          <p class="meta mb-0">{% trans "Ten medical specialties, each with its own consultants and clinics." %}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sc-card h-100">
+          <div class="mini-icon mb-3" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--sc-blue-100);color:var(--sc-blue-700)"><i class="fa-regular fa-calendar-days"></i></div>
+          <h6>{% trans "Doctor scheduling" %}</h6>
+          <p class="meta mb-0">{% trans "Weekly working windows, slot lengths, vacations and hospital holidays." %}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="sc-card h-100">
+          <div class="mini-icon mb-3" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--sc-blue-100);color:var(--sc-blue-700)"><i class="fa-solid fa-calendar-check"></i></div>
+          <h6>{% trans "Appointment booking" %}</h6>
+          <p class="meta mb-0">{% trans "Patients see only real free slots and get a confirmation with a status." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--sc-surface);border-top:1px solid var(--sc-line);border-bottom:1px solid var(--sc-line)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{% trans "Medical specialties" %}</div>
+      <h2>{% trans "Our departments" %}</h2>
+      <p class="text-muted mb-0">{% trans "Every specialty below is stored in the database, so the administrator can add or edit them at any time." %}</p>
+    </div>
+    <div class="row g-3">
+      {% for specialty in specialties %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="{% url 'hospital:specialty_detail' specialty.slug %}" class="text-decoration-none">
+            <div class="sc-card specialty-card">
+              <div class="spec-icon"><i class="fa-solid {{ specialty.icon }}"></i></div>
+              <h6>{{ specialty.display_name }}</h6>
+              <div class="ar arabic">{{ specialty.name_ar }}</div>
+            </div>
+          </a>
+        </div>
+      {% empty %}
+        <div class="col-12"><div class="empty-state"><i class="fa-regular fa-folder-open"></i>{% trans "No specialties yet." %}</div></div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'hospital:specialty_list' %}" class="btn btn-outline-primary">{% trans "See all specialties" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{% trans "Featured doctors" %}</div>
+      <h2>{% trans "Consultants you can book today" %}</h2>
+    </div>
+    <div class="row g-4">
+      {% for doctor in doctors %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card doctor-card p-3">
+            <div class="doctor-head">
+              {% if doctor.photo %}
+                <img src="{{ doctor.photo.url }}" class="avatar" alt="{{ doctor.full_name }}">
+              {% else %}
+                <div class="avatar">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>
+              {% endif %}
+              <div>
+                <h6 class="mb-0">{{ doctor.full_name }}</h6>
+                <div class="meta">{{ doctor.specialty.name_en }} &middot; {{ doctor.specialty.name_ar }}</div>
+                <div class="meta"><i class="fa-solid fa-briefcase-medical me-1"></i>{% blocktrans count counter=doctor.years_experience %}{{ counter }} year of experience{% plural %}{{ counter }} years of experience{% endblocktrans %}</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="badge badge-soft">{% trans "Fee" %}: {{ doctor.consultation_fee }} EGP</span>
+              <a href="{% url 'hospital:doctor_detail' doctor.pk %}" class="btn btn-sm btn-primary">{% trans "View &amp; book" %}</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12"><div class="empty-state"><i class="fa-regular fa-user"></i>{% trans "No doctors are available right now." %}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:linear-gradient(160deg,var(--sc-surface-2),var(--sc-blue-50));border-top:1px solid var(--sc-line)">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">{% trans "How it works" %}</div>
+      <h2>{% trans "Booking in four steps" %}</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-3"><div class="step"><div class="step-num">1</div><h6>{% trans "Choose a specialty" %}</h6><p class="meta mb-0">{% trans "Pick the department that matches your complaint." %}</p></div></div>
+      <div class="col-md-3"><div class="step"><div class="step-num">2</div><h6>{% trans "Choose a doctor" %}</h6><p class="meta mb-0">{% trans "Compare consultants, clinics and fees." %}</p></div></div>
+      <div class="col-md-3"><div class="step"><div class="step-num">3</div><h6>{% trans "Pick a free slot" %}</h6><p class="meta mb-0">{% trans "Only real free times from the doctor's schedule are shown." %}</p></div></div>
+      <div class="col-md-3"><div class="step"><div class="step-num">4</div><h6>{% trans "Confirm" %}</h6><p class="meta mb-0">{% trans "The doctor approves or rejects; you can cancel any time." %}</p></div></div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg"><i class="fa-solid fa-user-plus me-2"></i>{% trans "Create a patient account" %}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--sc-surface)">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <div class="section-head text-start mb-0">
+          <div class="eyebrow">{% trans "Contact information" %}</div>
+          <h2>{% trans "We are here for you" %}</h2>
+          <p class="text-muted">{% trans "Call us, write to us, or simply walk in. The emergency department never closes." %}</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-sm-6"><div class="sc-card h-100"><i class="fa-solid fa-location-dot text-primary mb-2"></i><h6 class="mb-1">{% trans "Address" %}</h6><p class="meta mb-0">{{ HOSPITAL_ADDRESS }}</p></div></div>
+          <div class="col-sm-6"><div class="sc-card h-100"><i class="fa-solid fa-phone text-primary mb-2"></i><h6 class="mb-1">{% trans "Phone" %}</h6><p class="meta mb-0">{{ HOSPITAL_PHONE }}</p></div></div>
+          <div class="col-sm-6"><div class="sc-card h-100"><i class="fa-solid fa-envelope text-primary mb-2"></i><h6 class="mb-1">{% trans "Email" %}</h6><p class="meta mb-0">{{ HOSPITAL_EMAIL }}</p></div></div>
+          <div class="col-sm-6"><div class="sc-card h-100"><i class="fa-regular fa-clock text-primary mb-2"></i><h6 class="mb-1">{% trans "Working hours" %}</h6><p class="meta mb-0">{% trans "Sun - Thu, 8:00 AM - 8:00 PM" %}</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

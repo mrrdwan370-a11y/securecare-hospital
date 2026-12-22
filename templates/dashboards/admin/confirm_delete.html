@@ -1,0 +1,13 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Delete" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head"><h1>{% trans "Delete record" %}</h1></div>
+<div class="sc-card" style="max-width:620px">
+  <p class="mb-3">{% trans "Are you sure you want to delete" %}<strong>{{ object }}</strong>{% trans "? This action is written to the audit log and cannot be undone." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit"><i class="fa-solid fa-trash me-2"></i>{% trans "Delete" %}</button>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+  </form>
+</div>
+{% endblock %}

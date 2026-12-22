@@ -1,0 +1,38 @@
+### MODIFIED REQUEST (sent through ZAP's manual request tool)
+
+POST http://127.0.0.1:8000/appointments/4/cancel/ HTTP/1.1
+Host: 127.0.0.1:8000
+User-Agent: ZAP-ManualRequest
+Accept: text/html,application/xhtml+xml
+Cookie: csrftoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl; sessionid=5zbln9xne7ngpgomvf3rh9w676i5vpt9
+Referer: http://127.0.0.1:8000/appointments/4/
+Origin: http://127.0.0.1:8000
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 52
+Connection: close
+
+csrfmiddlewaretoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl
+
+
+### RESPONSE AS RECEIVED BY ZAP
+
+HTTP/1.1 302 Found
+Date: Tue, 22 Dec 2026 14:58:25 GMT
+Content-Type: text/html; charset=utf-8
+Location: /appointments/4/
+X-Frame-Options: DENY
+Content-Length: 0
+Vary: Accept-Language, Cookie
+Content-Language: ar
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Server: SecureCare
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Set-Cookie: messages=W1siX19qc29uX21lc3NhZ2UiLDAsNDAsIllvdSBjYW4gb25seSBjYW5jZWwgeW91ciBvd24gYXBwb2ludG1lbnRzLiIsIiJdXQ:1xg1Jo:uyc0KMEKVxWgYZhAf_OLroDHrD9qQr42JezbTTh3HEQ; HttpOnly; Path=/; SameSite=Lax
+Set-Cookie: sessionid=5zbln9xne7ngpgomvf3rh9w676i5vpt9; expires=Tue, 22 Dec 2026 22:58:24 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+
+

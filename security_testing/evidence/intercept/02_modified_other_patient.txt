@@ -1,0 +1,63 @@
+### MODIFIED REQUEST (sent through ZAP's manual request tool)
+
+GET http://127.0.0.1:8000/appointments/4/ HTTP/1.1
+Host: 127.0.0.1:8000
+User-Agent: ZAP-ManualRequest
+Accept: text/html,application/xhtml+xml
+Cookie: csrftoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl; sessionid=5zbln9xne7ngpgomvf3rh9w676i5vpt9
+Connection: close
+
+
+### RESPONSE AS RECEIVED BY ZAP
+
+HTTP/1.1 403 Forbidden
+Date: Tue, 22 Dec 2026 14:58:24 GMT
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Vary: Cookie, Accept-Language
+Content-Length: 6083
+Content-Language: ar
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Server: SecureCare
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Set-Cookie: csrftoken=CKX9DAReuwIOrbtcqQ3FwXd180YSmBdl; expires=Tue, 21 Dec 2027 14:58:24 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax
+Set-Cookie: sessionid=5zbln9xne7ngpgomvf3rh9w676i5vpt9; expires=Tue, 22 Dec 2026 22:58:24 GMT; HttpOnly; Max-Age=28800; Path=/; SameSite=Lax
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access denied</title>
+  <meta name="description" content="مستشفى سيكيور كير - احجز موعدك أونلاين مع أطبائنا.">
+  
+    <link rel="stylesheet" href="/static/vendor/bootstrap.rtl.min.css">
+  
+  <link rel="stylesheet" href="/static/vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg sc-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <span class="brand-mark"><i class="fa-solid fa-hospital"></i></span>
+      <span>سيكيور كير<small>مستشفى</small></span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2 order-lg-3">
+      <form action="/i18n/setlang/" method="post" class="lang-switch" aria-label="اللغة">
+        <input type="hidden" name="csrfmiddlewaretoken" value="jdbEF1IUjPocTkQmHBfl9CKjTGv94bMxLNYD8rpYDbWQal9oXh8QvpNaRwjRgCPI">
+        <input type="hidden" name="next" value="/appointments/4/">
+        <button type="submit" name="language" value="ar" class="active" title="العربية">العربية</button>
+        <button type="submit" name="language" value="en" class="" title="الإنجليزية">EN</button>
+      </form>
+      <button class="theme-toggle" type="button" data-theme-toggle
+              aria-pressed="false"
+              title="الوضع الليل

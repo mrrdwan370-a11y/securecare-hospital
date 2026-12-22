@@ -1,0 +1,27 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Doctor time off" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div><h1>{% trans "Doctor time off" %}</h1><div class="sub">{% trans "Vacations and temporary absences block booking automatically." %}</div></div>
+  <a href="{% url 'dashboards:staff_time_off_create' %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i>{% trans "Add period" %}</a>
+</div>
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>{% trans "Doctor" %}</th><th>{% trans "From" %}</th><th>{% trans "To" %}</th><th>{% trans "Type" %}</th><th>{% trans "Note" %}</th><th></th></tr></thead>
+    <tbody>
+      {% for entry in entries %}
+        <tr>
+          <td>{{ entry.doctor.full_name }}</td>
+          <td>{{ entry.start_date|date:"d M Y" }}</td>
+          <td>{{ entry.end_date|date:"d M Y" }}</td>
+          <td><span class="badge badge-soft">{{ entry.get_kind_display }}</span></td>
+          <td class="meta">{{ entry.note }}</td>
+          <td><a href="{% url 'dashboards:staff_time_off_delete' entry.pk %}" class="btn btn-sm btn-outline-danger">{% trans "Delete" %}</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6"><div class="empty-state">{% trans "No time-off periods." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

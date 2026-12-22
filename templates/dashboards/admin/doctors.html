@@ -1,0 +1,46 @@
+{% extends "dashboards/base_dashboard.html" %}{% load i18n %}
+{% block title %}{% trans "Doctors" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block dashboard %}
+<div class="page-head">
+  <div><h1>{% trans "Doctors" %}</h1><div class="sub">{{ doctors|length }} doctor(s)</div></div>
+  <a href="{% url 'dashboards:staff_doctor_create' %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus me-1"></i>{% trans "New doctor" %}</a>
+</div>
+<form method="get" class="d-flex flex-wrap gap-2 mb-3">
+  <input class="form-control" name="q" value="{{ q }}" placeholder="Search name or specialty" style="max-width:300px">
+  <select class="form-select" name="specialty" style="max-width:240px">
+    <option value="">{% trans "All specialties" %}</option>
+    {% for specialty in specialties %}
+      <option value="{{ specialty.slug }}" {% if specialty.slug == selected_specialty %}selected{% endif %}>{{ specialty.display_name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-outline-primary">{% trans "Filter" %}</button>
+</form>
+<div class="table-sc">
+  <table class="table">
+    <thead><tr><th>{% trans "Doctor" %}</th><th>{% trans "Specialty" %}</th><th>{% trans "Clinic" %}</th><th>{% trans "Fee" %}</th><th>{% trans "Account" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead>
+    <tbody>
+      {% for doctor in doctors %}
+        <tr>
+          <td><strong>{{ doctor.full_name }}</strong><div class="meta">{{ doctor.qualification }} &middot; {% blocktrans count counter=doctor.years_experience %}{{ counter }} yr{% plural %}{{ counter }} yrs{% endblocktrans %}</div></td>
+          <td>{{ doctor.specialty.display_name }}</td>
+          <td class="meta">{{ doctor.clinic }}</td>
+          <td>{{ doctor.consultation_fee }} EGP</td>
+          <td class="meta">{{ doctor.user.username }}<br>{{ doctor.user.email }}</td>
+          <td>
+            {% if doctor.is_available %}<span class="badge bg-success">{% trans "Bookable" %}</span>{% else %}<span class="badge bg-secondary">{% trans "Hidden" %}</span>{% endif %}
+            {% if doctor.user.is_active %}<span class="badge bg-info">{% trans "Active" %}</span>{% else %}<span class="badge bg-danger">{% trans "Disabled" %}</span>{% endif %}
+          </td>
+          <td class="d-flex gap-1">
+            <a href="{% url 'dashboards:staff_doctor_update' doctor.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Edit" %}</a>
+            <form method="post" action="{% url 'dashboards:staff_toggle_user' doctor.user.pk %}">{% csrf_token %}
+              <button class="btn btn-sm btn-outline-secondary" type="submit">{% if doctor.user.is_active %}Disable{% else %}Enable{% endif %}</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7"><div class="empty-state">{% trans "No doctors." %}</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

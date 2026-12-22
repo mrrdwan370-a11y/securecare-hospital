@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Security lab (isolated)" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="alert alert-warning">
+      <strong><i class="fa-solid fa-flask me-2"></i>{% trans "Isolated security lab." %}</strong>{% trans "This page exists only when" %}<code>{% trans "LAB_MODE=True" %}</code>{% trans "and it accepts local connections only. It uses a separate table of fake records, never the real accounts." %}</div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="sc-card">
+          <h5>{% trans "Vulnerable endpoint (by design)" %}</h5>
+          <p class="meta">{% trans "Builds SQL with string formatting, so it is injectable. This is what sqlmap attacks during the demonstration." %}</p>
+          <form method="get" action="/lab/vulnerable/">
+            <label class="form-label" for="u1">{% trans "Username" %}</label>
+            <input class="form-control" id="u1" name="username" value="ahmed.ali">
+            <button class="btn btn-danger mt-3" type="submit">{% trans "Run vulnerable query" %}</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="sc-card">
+          <h5>{% trans "Safe endpoint" %}</h5>
+          <p class="meta">{% trans "The same feature with a parameterised query. The same attack input returns nothing." %}</p>
+          <form method="get" action="/lab/safe/">
+            <label class="form-label" for="u2">{% trans "Username" %}</label>
+            <input class="form-control" id="u2" name="username" value="ahmed.ali">
+            <button class="btn btn-success mt-3" type="submit">{% trans "Run safe query" %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="sc-card mt-4">
+      <h6>{% trans "Sample records in the lab table" %}</h6>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0">
+          <thead><tr><th>{% trans "ID" %}</th><th>{% trans "Username" %}</th><th>{% trans "Full name" %}</th><th>{% trans "Role" %}</th></tr></thead>
+          <tbody>
+            {% for row in rows %}<tr><td>{{ row.id }}</td><td>{{ row.username }}</td><td>{{ row.full_name }}</td><td>{{ row.role }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

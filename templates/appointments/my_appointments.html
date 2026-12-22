@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "My appointments" %} - {{ HOSPITAL_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1 class="h3 mb-1">{% trans "My appointments" %}</h1>
+        <div class="sub">{% trans "Every appointment that belongs to your account." %}</div>
+      </div>
+      <a href="{% url 'hospital:doctor_list' %}" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i>{% trans "New appointment" %}</a>
+    </div>
+
+    <form method="get" class="d-flex gap-2 mb-3">
+      <select class="form-select" name="status" style="max-width:220px" data-autosubmit="1">
+        <option value="">{% trans "All statuses" %}</option>
+        {% for value, label in appointments.model.Status.choices %}{% endfor %}
+        <option value="pending" {% if status == "pending" %}selected{% endif %}>{% trans "Pending" %}</option>
+        <option value="approved" {% if status == "approved" %}selected{% endif %}>{% trans "Approved" %}</option>
+        <option value="rejected" {% if status == "rejected" %}selected{% endif %}>{% trans "Rejected" %}</option>
+        <option value="cancelled" {% if status == "cancelled" %}selected{% endif %}>{% trans "Cancelled" %}</option>
+        <option value="completed" {% if status == "completed" %}selected{% endif %}>{% trans "Completed" %}</option>
+      </select>
+      <noscript><button class="btn btn-outline-primary">{% trans "Filter" %}</button></noscript>
+    </form>
+
+    <div class="table-sc">
+      <table class="table">
+        <thead>
+          <tr><th>#</th><th>{% trans "Doctor" %}</th><th>{% trans "Specialty" %}</th><th>{% trans "Date" %}</th><th>{% trans "Time" %}</th><th>{% trans "Status" %}</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for appointment in appointments %}
+            <tr>
+              <td>#{{ appointment.pk }}</td>
+              <td>{{ appointment.doctor.full_name }}</td>
+              <td>{{ appointment.doctor.specialty.display_name }}</td>
+              <td>{{ appointment.date|date:"d M Y" }}</td>
+              <td>{{ appointment.start_time|time:"h:i A" }}</td>
+              <td><span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span></td>
+              <td><a href="{% url 'appointments:detail' appointment.pk %}" class="btn btn-sm btn-outline-primary">{% trans "Open" %}</a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7"><div class="empty-state"><i class="fa-regular fa-calendar"></i>{% trans "No appointments yet." %}<a href="{% url 'hospital:doctor_list' %}">{% trans "Book your first one" %}</a>.</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "DejaVu Sans", "Noto Sans Arabic", sans-serif; font-size: 10.5pt; color: #10233d; line-height: 1.55; }
+h1 { color: #0d3b7d; font-size: 20pt; margin: 0 0 6pt; }
+h2 { color: #12539f; font-size: 14pt; margin: 18pt 0 6pt; border-bottom: 2px solid #dfe8f3; padding-bottom: 3pt; page-break-after: avoid; }
+h3 { color: #1a6fc4; font-size: 11.5pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; }
+th { background: #e7f1fd; color: #0a2a5e; text-align: left; padding: 5pt; border: 1px solid #cfdded; }
+td { padding: 4.5pt; border: 1px solid #dfe8f3; vertical-align: top; }
+code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #f4f9ff; border: 1px solid #dfe8f3; }
+pre { padding: 7pt; white-space: pre-wrap; page-break-inside: avoid; }
+.cover { text-align: center; padding-top: 14mm; }
+.cover .brand { font-size: 26pt; color: #12539f; font-weight: bold; }
+.cover .sub { font-size: 13pt; color: #5b6b81; margin-top: 6pt; }
+.cover .meta { margin-top: 18mm; font-size: 10pt; color: #5b6b81; }
+.tag { display: inline-block; background: #e7f1fd; color: #0d3b7d; padding: 2pt 7pt; margin: 0 4pt 4pt 0; font-size: 8.5pt; }
+.note { background: #fff8e6; border-left: 4px solid #e0a800; padding: 7pt 9pt; margin: 8pt 0; font-size: 9.5pt; }
+.ok { background: #e9f8ee; border-left: 4px solid #1e9e4a; padding: 7pt 9pt; margin: 8pt 0; font-size: 9.5pt; }
+.pagebreak { page-break-before: always; }
+.toc li { margin: 2pt 0; }
+</style></head><body>
+
+<div class="cover">
+  <div class="brand">SecureCare Hospital</div>
+  <div class="sub">Hospital Appointment Management System</div>
+  <div class="sub">Full-Stack Django Web Application &amp; Cybersecurity Project</div>
+  <div style="margin-top:14pt"><span class="tag">Option 2: Secure Web Application</span><span class="tag">Cybersecurity Basics</span><span class="tag">Django 5 &middot; SQLite &middot; Bootstrap 5</span></div>
+  <div class="meta">Technical documentation, security assessment report and demonstration guide<br>22 December 2026</div>
+</div>
+<h2 style="margin-top:8mm;text-align:center">Team</h2>
+<table style="font-size:8.4pt">
+  <thead><tr><th style="width:6%">#</th><th style="width:38%">Name</th><th style="width:16%">Seat number</th><th style="width:40%">Role in the project</th></tr></thead>
+  <tbody>
+<tr><td>1</td><td>عمر جمعة عمر رضوان</td><td dir="ltr" style="text-align:center">412400405</td><td>قائد الفريق - التخطيط والمتابعة والعرض</td></tr>
+<tr><td>2</td><td>محمد حسين أمين حسين الصحابي</td><td dir="ltr" style="text-align:center">412400572</td><td>قاعدة البيانات والنماذج</td></tr>
+<tr><td>3</td><td>محمد عبدالله محمد عبدالرحيم</td><td dir="ltr" style="text-align:center">412400609</td><td>تطوير الواجهات ولوحات التحكم</td></tr>
+<tr><td>4</td><td>محمد عادل البسطامي الفقي</td><td dir="ltr" style="text-align:center">412400599</td><td>نظام الحجز والجدولة</td></tr>
+<tr><td>5</td><td>عمر عاطف السيد ابوحشيش</td><td dir="ltr" style="text-align:center">412400409</td><td>اختبار الاختراق بـ sqlmap و ZAP</td></tr>
+<tr><td>6</td><td>عبدالرحمن وليد ماهر حيدر</td><td dir="ltr" style="text-align:center">412400353</td><td>التصليب وهيدرز الأمان</td></tr>
+<tr><td>7</td><td>السيد وليد السيد عبد المنعم</td><td dir="ltr" style="text-align:center">412400103</td><td>التوثيق والعرض والاختبارات الآلية</td></tr>
+  </tbody>
+</table>
+<p style="text-align:center;color:#5b6b81;font-size:9pt">Course: Cybersecurity Basics - Option 2 (Secure Web Application)</p>
+
+
+<div class="pagebreak"></div>
+<h1>Contents</h1>
+<ol class="toc">
+<li>Project introduction</li><li>Organization description</li><li>Application requirements</li>
+<li>System architecture</li><li>Database design</li><li>Medical specialties</li><li>User roles</li>
+<li>Doctor scheduling</li><li>Appointment booking workflow</li><li>Application assets</li>
+<li>Asset-to-feature mapping</li><li>Threat analysis</li><li>Vulnerability testing methodology</li>
+<li>Initial scan report</li><li>Security mitigation</li><li>Final scan report</li>
+<li>Before-and-after comparison</li><li>Installation guide</li><li>Testing guide</li>
+<li>Screenshots checklist</li><li>Practical demonstration steps</li>
+</ol>
+
+
+<h2>0. Team and division of work</h2>
+<p>The project was carried out by a team of seven students. Every member owns one part of the
+deliverable and can explain and defend it; the leader coordinates the whole and presents.</p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:34%">Name</th><th style="width:16%">Seat number</th><th style="width:44%">Responsibility</th></tr></thead>
+  <tbody>
+<tr><td>1</td><td>عمر جمعة عمر رضوان</td><td dir="ltr" style="text-align:center">412400405</td><td>قائد الفريق - التخطيط والمتابعة والعرض</td></tr>
+<tr><td>2</td><td>محمد حسين أمين حسين الصحابي</td><td dir="ltr" style="text-align:center">412400572</td><td>قاعدة البيانات والنماذج</td></tr>
+<tr><td>3</td><td>محمد عبدالله محمد عبدالرحيم</td><td dir="ltr" style="text-align:center">412400609</td><td>تطوير الواجهات ولوحات التحكم</td></tr>
+<tr><td>4</td><td>محمد عادل البسطامي الفقي</td><td dir="ltr" style="text-align:center">412400599</td><td>نظام الحجز والجدولة</td></tr>
+<tr><td>5</td><td>عمر عاطف السيد ابوحشيش</td><td dir="ltr" style="text-align:center">412400409</td><td>اختبار الاختراق بـ sqlmap و ZAP</td></tr>
+<tr><td>6</td><td>عبدالرحمن وليد ماهر حيدر</td><td dir="ltr" style="text-align:center">412400353</td><td>التصليب وهيدرز الأمان</td></tr>
+<tr><td>7</td><td>السيد وليد السيد عبد المنعم</td><td dir="ltr" style="text-align:center">412400103</td><td>التوثيق والعرض والاختبارات الآلية</td></tr>
+  </tbody>
+</table>
+<p>The division follows the architecture of the application itself: the models and constraints
+(database), the templates and dashboards (interface), the booking service and schedule engine,
+the offensive testing with sqlmap and OWASP ZAP, the hardening work, and the documentation,
+presentation and automated test suite.</p>
+
+<h2>1. Project introduction</h2>
+<p>SecureCare Hospital is a fictional modern hospital. This project delivers its appointment management system
+as a complete Django web application with three roles (patient, doctor, administrator), dynamic medical
+specialties, doctor scheduling with vacations and holidays, and a booking engine that cannot double-book a
+doctor.</p>
+<p>The second half of the project is the security work: the application is analysed as an asset inventory,
+attacked in a controlled local environment with sqlmap and OWASP ZAP, hardened, re-tested, and the real
+results are recorded here. Every number below comes from a command that was actually run against the local
+instance; nothing is estimated.</p>
+<div class="note"><strong>Scope and ethics.</strong> All testing ran against a copy of the application on 127.0.0.1.
+The deliberately vulnerable SQL injection endpoint lives in its own app, uses its own table of fake records,
+refuses non-local clients, and is only registered in the URL configuration when <code>LAB_MODE=True</code>.
+The real authentication system is not vulnerable.</div>
+
+<h2>2. Organization description</h2>
+<p>The hospital offers consultations across ten departments, doctor scheduling and online appointment booking.
+Patients register themselves; doctors and administrators are created by the administration. The hospital
+identity (name, phone, address, hours) lives in one context processor, so it can be changed in one place.</p>
+
+<h2>3. Application requirements</h2>
+<table>
+<tr><th>Area</th><th>Requirement</th><th>Where it is implemented</th></tr>
+<tr><td>Public site</td><td>Home, specialties, doctors, contact, login/register, responsive layout</td><td>core/, hospital/, templates/</td></tr>
+<tr><td>Roles</td><td>Patient, doctor, administrator with separate dashboards</td><td>accounts/, dashboards/</td></tr>
+<tr><td>Specialties</td><td>Ten seeded specialties, editable by the administrator, never hardcoded</td><td>hospital.models.Specialty</td></tr>
+<tr><td>Doctors</td><td>Profile, specialty, qualification, experience, bio, fee, clinic, contact, working status</td><td>accounts.models.DoctorProfile</td></tr>
+<tr><td>Scheduling</td><td>Weekly windows, slot length, maximum appointments, vacations, holidays</td><td>DoctorSchedule / DoctorTimeOff / Holiday</td></tr>
+<tr><td>Booking</td><td>Ten-step flow, five statuses, server-side validation, no double booking</td><td>appointments/</td></tr>
+<tr><td>Security</td><td>Authentication, authorisation, object-level checks, CSRF, XSS, headers, throttling, audit log</td><td>accounts/, core/middleware.py, auditlog/</td></tr>
+<tr><td>Documentation</td><td>This document, the study guide, the presentation, the evidence folder</td><td>docs/, security_testing/evidence/</td></tr>
+</table>
+
+<h2>4. System architecture</h2>
+<table>
+<tr><th>App</th><th>Responsibility</th></tr>
+<tr><td>core</td><td>Public home page, contact form, site context, security headers middleware</td></tr>
+<tr><td>accounts</td><td>Custom User with a role field, PatientProfile, DoctorProfile, registration, login with throttling, role decorators</td></tr>
+<tr><td>hospital</td><td>Specialty, DoctorSchedule, DoctorTimeOff, Holiday, public browsing pages</td></tr>
+<tr><td>appointments</td><td>Appointment model, booking service layer, patient booking flow</td></tr>
+<tr><td>dashboards</td><td>Patient, doctor and administrator dashboards plus the management screens</td></tr>
+<tr><td>auditlog</td><td>AuditLog model, logging helper, middleware recording blocked admin access</td></tr>
+<tr><td>securitylab</td><td>The isolated, deliberately vulnerable SQL injection demonstration</td></tr>
+</table>
+<p>Request flow: URL configuration &rarr; security and session middleware &rarr; role decorator or mixin &rarr;
+view &rarr; <em>service layer</em> (<code>appointments/services.py</code>) &rarr; Django ORM &rarr; SQLite. The
+service layer is the only place booking rules are enforced, so the web view, the tests and any future API get
+identical validation.</p>
+
+<h2>5. Database design</h2>
+<table>
+<tr><th>Model</th><th>Key fields</th><th>Relationships and constraints</th></tr>
+<tr><td>User</td><td>role, phone, is_active</td><td>Custom user; the role drives all authorisation; a doctor or patient can never be staff</td></tr>
+<tr><td>PatientProfile</td><td>date_of_birth, gender, address</td><td>One-to-one with User; deliberately stores no medical history</td></tr>
+<tr><td>DoctorProfile</td><td>specialty, qualification, years_experience, bio, consultation_fee, clinic, phone, email, photo, is_available</td><td>One-to-one with User; FK to Specialty (PROTECT)</td></tr>
+<tr><td>Specialty</td><td>name_en, name_ar, slug, descriptions, icon, image, is_active</td><td>One specialty has many doctors</td></tr>
+<tr><td>DoctorSchedule</td><td>day_of_week, start_time, end_time, slot_duration, max_appointments, is_active</td><td>CHECK end &gt; start; UNIQUE(doctor, day, start)</td></tr>
+<tr><td>DoctorTimeOff</td><td>start_date, end_date, kind, note</td><td>CHECK end_date &gt;= start_date</td></tr>
+<tr><td>Holiday</td><td>date (unique), name_en, name_ar, is_active</td><td>Hospital-wide closure</td></tr>
+<tr><td>Appointment</td><td>date, start_time, end_time, reason, status, created_at, updated_at</td><td>CHECK end &gt; start; partial UNIQUE(doctor, date, start_time) where the status is active</td></tr>
+<tr><td>AuditLog</td><td>action, description, model_name, object_id, ip_address, severity, created_at</td><td>FK to User (SET_NULL) plus a username snapshot</td></tr>
+<tr><td>LabUser</td><td>username, full_name, role, fake_secret</td><td>Isolated table used only by the security lab</td></tr>
+</table>
+<h3>The constraint that prevents double booking</h3>
+<pre>models.UniqueConstraint(
+    fields=["doctor", "date", "start_time"],
+    condition=Q(status__in=("pending", "approved", "completed")),
+    name="unique_active_doctor_slot",
+)</pre>
+<p>Because the condition excludes cancelled and rejected rows, cancelling frees the slot immediately while the
+database still refuses a second active appointment for the same doctor and time. A test inserts a duplicate
+row directly with the ORM and expects <code>IntegrityError</code>.</p>
+
+<h2>6. Medical specialties</h2>
+<p>Ten specialties are seeded (Cardiology, Neurology, Orthopedics, Pediatrics, Dermatology, Dentistry, General
+Medicine, Ophthalmology, Internal Medicine, Gynecology), each with an English name, an Arabic name,
+descriptions, a Font Awesome icon and a slug. Nothing is hardcoded in a template: the home page, the specialty
+list and the booking flow all loop over database rows, so the administrator can add, edit, hide or delete a
+specialty at any time.</p>
+
+<h2>7. User roles</h2>
+<table>
+<tr><th>Role</th><th>Can do</th><th>Cannot do</th></tr>
+<tr><td>Patient</td><td>Register, edit own profile, browse, book, cancel own appointments, see own history</td><td>Open another patient's appointment (403), open doctor or admin dashboards, change an appointment status</td></tr>
+<tr><td>Doctor</td><td>Own dashboard, today's list, pending requests, own schedule, approve/reject/complete own appointments</td><td>See another doctor's appointments, open the admin area, change their own role</td></tr>
+<tr><td>Administrator</td><td>Manage patients, doctors, specialties, schedules, time off, holidays, appointments, accounts, read the audit log</td><td>&mdash; every action is written to the audit log</td></tr>
+</table>
+<p>Authorisation is enforced on the server in three layers: the role decorator or mixin on the view, the
+object-level ownership check inside the view or service, and the audit middleware that records blocked attempts
+to reach the administrator area.</p>
+
+<h2>8. Doctor scheduling</h2>
+<p>A doctor may have several weekly windows (Saturday 09:00-13:00, Monday 14:00-18:00, and so on), each with its
+own slot length and maximum number of appointments. The booking engine walks each window in
+<code>slot_duration</code> steps and removes slots that are already booked, slots in the past, windows whose
+maximum is reached, hospital holidays, and days covered by the doctor's time off. Doctors see their own
+schedule read-only; the administrator edits it.</p>
+
+<h2>9. Appointment booking workflow</h2>
+<pre>specialty &rarr; doctor &rarr; day strip (next 14 days with the real free-slot count)
+        &rarr; free slots for that day &rarr; reason (minimum 10 characters)
+        &rarr; POST &rarr; book_appointment() inside transaction.atomic()
+        &rarr; select_for_update on the doctor row &rarr; re-validate the slot
+        &rarr; patient-overlap check &rarr; INSERT (partial unique index is the last guard)
+        &rarr; confirmation page &rarr; doctor approves or rejects &rarr; patient may cancel</pre>
+<p>Statuses: pending, approved, rejected, cancelled, completed. Cancelled and rejected release the slot;
+completed keeps it reserved.</p>
+
+<h2>10. Application assets</h2>
+<table>
+<tr><th>#</th><th>Asset</th><th>Where it lives</th><th>Security importance</th></tr>
+<tr><td>A1</td><td>User accounts and password hashes</td><td>accounts_user</td><td>Critical - compromise grants a role</td></tr>
+<tr><td>A2</td><td>Session cookies</td><td>django_session + browser</td><td>Critical - a stolen cookie is a stolen session</td></tr>
+<tr><td>A3</td><td>Patient personal information</td><td>accounts_patientprofile, accounts_user</td><td>High - privacy</td></tr>
+<tr><td>A4</td><td>Appointment data</td><td>appointments_appointment</td><td>High - integrity and privacy</td></tr>
+<tr><td>A5</td><td>Doctor schedules and time off</td><td>hospital_*</td><td>Medium - integrity of availability</td></tr>
+<tr><td>A6</td><td>Administrator dashboard</td><td>/dashboard/staff/*, /django-admin/*</td><td>Critical - full control</td></tr>
+<tr><td>A7</td><td>Database file</td><td>db.sqlite3</td><td>Critical - everything at once</td></tr>
+<tr><td>A8</td><td>Application source code</td><td>the repository</td><td>High - reveals the attack surface</td></tr>
+<tr><td>A9</td><td>SECRET_KEY and .env</td><td>.env (never committed)</td><td>Critical - session forgery if leaked</td></tr>
+<tr><td>A10</td><td>Authentication endpoints</td><td>/accounts/login/, /accounts/register/</td><td>Critical - brute force and injection target</td></tr>
+<tr><td>A11</td><td>Booking endpoints</td><td>/appointments/book/&lt;id&gt;/</td><td>High - manipulation and double booking</td></tr>
+<tr><td>A12</td><td>Audit log</td><td>auditlog_auditlog</td><td>Medium - detection and forensics</td></tr>
+</table>
+
+<h2>11. Asset-to-feature mapping</h2>
+<table>
+<tr><th>Feature / page</th><th>Assets touched</th><th>Authorised roles</th></tr>
+<tr><td>Public home, specialties, doctors</td><td>A8 (read)</td><td>Everyone</td></tr>
+<tr><td>Registration</td><td>A1, A3, A10</td><td>Anonymous</td></tr>
+<tr><td>Login / logout</td><td>A1, A2, A10</td><td>Everyone</td></tr>
+<tr><td>Patient dashboard and appointments</td><td>A2, A3, A4</td><td>Patient (own records)</td></tr>
+<tr><td>Booking flow</td><td>A4, A5, A11</td><td>Patient</td></tr>
+<tr><td>Doctor dashboard and schedule</td><td>A4, A5</td><td>Doctor (own records)</td></tr>
+<tr><td>Administrator dashboard and management</td><td>A1, A3, A4, A5, A6, A12</td><td>Administrator</td></tr>
+<tr><td>Audit log page</td><td>A12</td><td>Administrator</td></tr>
+<tr><td>Security lab</td><td>A12 only (fake table)</td><td>Local operator</td></tr>
+</table>
+
+<h2>12. Threat analysis</h2>
+<table>
+<tr><th>Threat</th><th>STRIDE</th><th>Example against this app</th><th>Control</th></tr>
+<tr><td>SQL injection</td><td>Tampering / disclosure</td><td>Login form, search box, booking parameters</td><td>ORM and parameterised queries; the lab shows the difference</td></tr>
+<tr><td>Broken access control (IDOR)</td><td>Elevation of privilege</td><td>Changing /appointments/12/ to /appointments/13/</td><td>Object-level ownership check, 403, audit entry</td></tr>
+<tr><td>Privilege escalation</td><td>Elevation of privilege</td><td>A doctor posting role=admin</td><td>The role comes from the server, never from the request</td></tr>
+<tr><td>CSRF</td><td>Tampering</td><td>A hidden form on another site books or cancels</td><td>CSRF middleware and a token on every form</td></tr>
+<tr><td>XSS</td><td>Tampering</td><td>A script inside the appointment reason</td><td>Autoescaping plus a strict CSP</td></tr>
+<tr><td>Session hijacking</td><td>Spoofing</td><td>Reading the cookie from JavaScript</td><td>HttpOnly, SameSite=Lax, session rotation on login</td></tr>
+<tr><td>Brute force</td><td>Spoofing</td><td>Password guessing</td><td>Five attempts, then a fifteen-minute lock</td></tr>
+<tr><td>Double booking (race)</td><td>Tampering</td><td>Two requests for the same slot at once</td><td>Transaction, row lock, partial unique index</td></tr>
+<tr><td>Information disclosure</td><td>Information disclosure</td><td>Server banner, debug pages, tracebacks</td><td>DEBUG off, hardened headers, custom error pages</td></tr>
+<tr><td>Repudiation</td><td>Repudiation</td><td>Denying an action</td><td>Audit log with user, IP, time and object</td></tr>
+</table>
+
+<h2>13. Vulnerability testing methodology</h2>
+<p>Environment: the application on 127.0.0.1:8000 with the SQLite database and the seeded demo data. Tools:
+sqlmap 1.10.12, OWASP ZAP 2.17.1 (spider and passive scan), Burp Suite Community Edition for the manual
+request-interception demonstration, and a Python HTTP client for the scripted access-control tests.</p>
+<ol>
+<li><strong>SQL injection (sqlmap)</strong> against the isolated vulnerable endpoint, then against the safe endpoint that implements the same feature.</li>
+<li><strong>Passive scan (ZAP)</strong> of the running application before hardening.</li>
+<li><strong>Ten scripted manual tests</strong>: IDOR, role escalation, CSRF, injection in the login form, stored XSS, lockout, business rules, headers, session flags.</li>
+<li><strong>Passive scan (ZAP) after hardening</strong>, for the before-and-after comparison.</li>
+</ol>
+
+<h2>14. Initial scan report</h2>
+<p>The first ZAP run produced <strong>261 alert entries</strong> across the crawled URLs in 9 distinct categories:
+Content Security Policy header not set (Medium), Sub Resource Integrity attribute missing (Medium),
+Cross-domain JavaScript source file inclusion (Low), Server leaks version information (Low), Cookie without
+the HttpOnly flag (Low), X-Content-Type-Options header missing (Low), plus three informational entries
+(session management response identified, authentication request identified, user-controllable HTML attribute).</p>
+<p>The two Medium findings were structural rather than code bugs: no Content-Security-Policy was sent, and the
+pages loaded Bootstrap and Font Awesome from public CDNs without integrity attributes. No SQL injection, XSS or
+access-control problem was reported by the passive scan - those were tested separately (section 17).</p>
+
+<h2>15. Security mitigation</h2>
+<table>
+<tr><th>Finding</th><th>Fix implemented</th><th>File</th></tr>
+<tr><td>CSP header not set</td><td>SecurityHeadersMiddleware sends a strict policy: default-src 'self', script-src 'self', frame-ancestors 'none', object-src 'none', base-uri 'self'</td><td>core/middleware.py</td></tr>
+<tr><td>Third-party scripts, missing SRI</td><td>Bootstrap and Font Awesome vendored into static/vendor/ and served from the same origin; no external script is loaded at all</td><td>static/vendor/, templates/base.html</td></tr>
+<tr><td>Inline event handlers</td><td>Moved to data-autosubmit / data-confirm attributes handled by static/js/app.js, so the script policy can stay strict</td><td>static/js/app.js</td></tr>
+<tr><td>Server version banner</td><td>The middleware replaces the Server header with "SecureCare"</td><td>core/middleware.py</td></tr>
+<tr><td>Cookie without HttpOnly</td><td>CSRF_COOKIE_HTTPONLY = True; the token is rendered by the template, JavaScript never reads it</td><td>securecare/settings.py</td></tr>
+<tr><td>No browser feature restrictions</td><td>Permissions-Policy, Cross-Origin-Opener-Policy, Cross-Origin-Resource-Policy added</td><td>core/middleware.py</td></tr>
+<tr><td>Private pages cached on a shared PC</td><td>Cache-Control: no-store on authenticated responses</td><td>core/middleware.py</td></tr>
+</table>
+<p>Controls implemented in the application itself: role decorators on every protected view, object-level
+ownership checks, login throttling with a temporary lockout, password validators, audit logging of logins,
+bookings, status changes, account toggles and blocked admin-area access, DEBUG off with a restricted
+ALLOWED_HOSTS and secure cookies outside debug mode, and secrets read from environment variables only.</p>
+
+<h2>16. Final scan report</h2>
+<p>The second ZAP run, after the fixes above, produced <strong>112 alert entries</strong> in 6 categories:</p>
+<table>
+<tr><th>Risk</th><th>Alert</th><th>Entries</th></tr>
+<tr><td>Medium</td><td>CSP: style-src unsafe-inline</td><td>40</td></tr>
+<tr><td>Low</td><td>Server leaks version information (static files only)</td><td>5</td></tr>
+<tr><td>Low</td><td>X-Content-Type-Options missing (static files only)</td><td>5</td></tr>
+<tr><td>Informational</td><td>User controllable HTML element attribute (potential XSS)</td><td>46</td></tr>
+<tr><td>Informational</td><td>Authentication request identified</td><td>9</td></tr>
+<tr><td>Informational</td><td>Session management response identified</td><td>7</td></tr>
+</table>
+<p>What remains, and why:</p>
+<ul>
+<li><strong>CSP style-src unsafe-inline (Medium)</strong> - the templates use inline <code>style=""</code> attributes for
+small layout details. Removing them means moving every one into the stylesheet; the script policy is already
+strict and no user-supplied value ever reaches a style attribute, so the residual risk is low. Accepted risk
+with a known fix path.</li>
+<li><strong>Server version and X-Content-Type-Options on static files (Low)</strong> - in development Django's runserver
+serves /static/ itself, before the middleware chain, so those responses miss the headers. In production the
+files are collected with collectstatic and served by nginx or WhiteNoise, which send them.</li>
+<li><strong>Informational entries</strong> are ZAP noting that the login form and session cookie exist and that some
+parameters are reflected - not vulnerabilities.</li>
+</ul>
+
+<h2>17. Before-and-after comparison</h2>
+<table>
+<tr><th>Check</th><th>Before</th><th>After</th><th>Evidence</th></tr>
+<tr><td>SQL injection, isolated lab endpoint</td><td>Three injection types confirmed (error-based, time-based blind, UNION); the whole table was dumped</td><td>Same feature on the safe endpoint: "all tested parameters do not appear to be injectable"</td><td>evidence/sqlmap_vulnerable2.log, sqlmap_dump.log, sqlmap_safe.log</td></tr>
+<tr><td>CSP header</td><td>Missing (Medium)</td><td>Present and strict</td><td>zap_initial_alerts.json vs zap_final_alerts.json</td></tr>
+<tr><td>Third-party scripts / SRI</td><td>CDN resources without integrity (Medium)</td><td>No third-party resource at all</td><td>zap_final_alerts.json</td></tr>
+<tr><td>Server banner</td><td>WSGIServer/0.2 CPython/3.10.12</td><td>SecureCare</td><td>curl -I output</td></tr>
+<tr><td>CSRF cookie</td><td>HttpOnly off</td><td>HttpOnly on</td><td>manual test T2</td></tr>
+<tr><td>IDOR on /appointments/&lt;id&gt;/</td><td>Tested: 403 for the other patient</td><td>403 and an audit entry</td><td>manual test T3</td></tr>
+<tr><td>Role escalation to the admin area</td><td>Tested: 403 for doctor and patient</td><td>403 and an audit entry</td><td>manual test T4</td></tr>
+<tr><td>Booking POST without a CSRF token</td><td>Tested: 403, no row created</td><td>403</td><td>manual test T5</td></tr>
+<tr><td>SQL injection in the login form</td><td>Tested: rejected, no login</td><td>Rejected</td><td>manual test T6</td></tr>
+<tr><td>Stored XSS in the reason field</td><td>Tested: escaped, not executed</td><td>Escaped</td><td>manual test T7</td></tr>
+<tr><td>Brute force</td><td>Tested: locked after five attempts</td><td>Locked</td><td>manual test T8</td></tr>
+<tr><td>Booking outside working hours</td><td>Tested: refused, no row created</td><td>Refused</td><td>manual test T9</td></tr>
+<tr><td>Security headers on a page</td><td>Tested: 5 of 5 present</td><td>5 of 5 present</td><td>manual test T10</td></tr>
+</table>
+<div class="ok"><strong>Automated test suite:</strong> 58 Django tests pass (<code>python manage.py test</code>), covering
+registration, login, logout, role permissions, doctor and patient restrictions, administrator permissions,
+booking, cancellation, schedule validation, double booking, IDOR, injection-safe queries, CSRF and input
+validation. <strong>Scripted manual security tests:</strong> 10 of 10 passed.</div>
+
+<h2>18. Installation guide</h2>
+<pre>1) Install Python 3.10 or newer from python.org (tick "Add Python to PATH")
+2) Open Command Prompt in the project folder
+3) python -m venv venv
+4) venv\Scripts\activate
+5) pip install -r requirements.txt
+6) copy .env.example .env      (then open .env and change SECRET_KEY)
+7) python manage.py migrate
+8) python manage.py seed_demo
+9) python manage.py runserver
+10) open http://127.0.0.1:8000</pre>
+<table>
+<tr><th>Account</th><th>Username</th><th>Password</th><th>Role</th></tr>
+<tr><td>Administrator</td><td>admin</td><td>Admin@SecureCare2026</td><td>Administrator</td></tr>
+<tr><td>Doctor</td><td>dr.hassan</td><td>Doctor@2026</td><td>Doctor</td></tr>
+<tr><td>Patient</td><td>omar.patient</td><td>Patient@2026</td><td>Patient</td></tr>
+</table>
+<div class="note">Change these demo passwords before showing the project to anyone else, and keep
+<code>LAB_MODE=False</code> except while you run the SQL injection demonstration.</div>
+
+<h2>19. Testing guide</h2>
+<h3>Automated tests</h3>
+<pre>python manage.py test                 # 58 tests
+python manage.py test appointments    # booking rules only
+python manage.py test accounts        # authentication and roles</pre>
+<h3>Manual checks to show in the demo</h3>
+<ol>
+<li>Book the same slot twice from two browsers - the second is refused.</li>
+<li>Log in as salma.patient and open another patient's appointment URL - 403.</li>
+<li>Log in as dr.hassan and open /dashboard/staff/ - 403.</li>
+<li>Try six wrong passwords - the account locks for fifteen minutes.</li>
+<li>Submit a booking form with the CSRF token removed (Burp) - 403.</li>
+<li>Put &lt;script&gt;alert(1)&lt;/script&gt; in the reason - it is displayed as text.</li>
+</ol>
+
+<h2>20. Screenshots checklist</h2>
+<table>
+<tr><th>#</th><th>Screen</th><th>What it must show</th></tr>
+<tr><td>1</td><td>Home page</td><td>Hero, specialties, featured doctors, how it works, footer</td></tr>
+<tr><td>2</td><td>Specialties list</td><td>Ten cards with Arabic and English names</td></tr>
+<tr><td>3</td><td>Doctor profile</td><td>Initials, qualification, fee, weekly schedule</td></tr>
+<tr><td>4</td><td>Booking page</td><td>Day strip with free-slot counts and the time-slot grid</td></tr>
+<tr><td>5</td><td>Booking confirmation</td><td>Status Pending, date, time, doctor</td></tr>
+<tr><td>6</td><td>Patient dashboard</td><td>Statistics cards, upcoming and previous appointments</td></tr>
+<tr><td>7</td><td>Doctor dashboard</td><td>Today's list, pending requests with approve and reject</td></tr>
+<tr><td>8</td><td>Administrator dashboard</td><td>Totals, latest appointments, recent activity</td></tr>
+<tr><td>9</td><td>Manage specialties</td><td>Table with edit and delete actions</td></tr>
+<tr><td>10</td><td>Audit log</td><td>Login, booking and blocked-access entries with IP addresses</td></tr>
+<tr><td>11</td><td>sqlmap output</td><td>Injection type and the dumped lab table</td></tr>
+<tr><td>12</td><td>ZAP report</td><td>Alerts before and after hardening</td></tr>
+<tr><td>13</td><td>403 page</td><td>Access denied after an IDOR attempt</td></tr>
+<tr><td>14</td><td>Lockout message</td><td>Temporary lock after five failed logins</td></tr>
+</table>
+
+<h2>21. Practical demonstration steps</h2>
+<ol>
+<li><strong>Show the site</strong> (2 min): home, specialties, a doctor, then book an appointment as a patient.</li>
+<li><strong>Show the roles</strong> (3 min): patient dashboard, doctor dashboard with approve and reject, administrator dashboard with the management screens and the audit log.</li>
+<li><strong>Show the rules</strong> (2 min): book the same slot from a second browser (refused), book outside working hours (refused), cancel and show the slot free again.</li>
+<li><strong>IDOR with Burp</strong> (3 min): log in as one patient, intercept the request to an appointment, change the id, forward - 403, and the attempt appears in the audit log.</li>
+<li><strong>SQL injection with sqlmap</strong> (4 min): set LAB_MODE=True, restart, open the lab page, then run
+<pre>sqlmap -u "http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali" --batch --dbms=SQLite --union-char=1 --sql-query="SELECT * FROM securitylab_labuser"</pre>
+and show the dumped table. Then run the same command against /lab/safe/ and show that it is not injectable.</li>
+<li><strong>ZAP</strong> (2 min): show the before and after reports and explain the two Medium findings and their fixes.</li>
+<li><strong>Tests</strong> (1 min): run <code>python manage.py test</code> and show 58 passing tests.</li>
+<li><strong>Close</strong> (1 min): the three lessons - validate on the server, never trust the client, log everything.</li>
+</ol>
+<p style="margin-top:16pt;color:#5b6b81;font-size:9pt">Evidence folder: <code>security_testing/evidence/</code> -
+sqlmap logs, ZAP reports (HTML and JSON), the scripted manual test results, and the screenshots.</p>
+</body></html>

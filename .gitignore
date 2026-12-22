@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# local environment
+.venv/
+venv/
+env/
+.env
+
+# runtime data: the database is created by "python manage.py migrate" and filled
+# by "python manage.py seed_demo", so no data (and no password hashes) is stored
+db.sqlite3
+media/
+staticfiles/
+
+# editor / OS noise
+.DS_Store
+.idea/
+.vscode/
