@@ -182,4 +182,20 @@
   </div>
 </section>
 
+
+<section class="section pt-0">
+  <div class="container">
+    {% get_current_language as LANG %}
+    <div class="sc-card p-4 text-center">
+      <div class="eyebrow mb-2">{% if LANG == "en" %}Project development{% else %}تطوير المشروع{% endif %}</div>
+      <div class="fw-semibold">{% if LANG == "en" %}Omar Gomaa Omar Radwan{% else %}عمر جمعة عمر رضوان{% endif %}</div>
+      <div class="meta mb-3">{% if LANG == "en" %}Seat number 412400405{% else %}رقم الجلوس 412400405{% endif %}</div>
+      <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a href="tel:+201027127189" class="btn btn-sm btn-outline-primary" dir="ltr"><i class="fa-solid fa-phone me-2"></i>01027127189</a>
+        <a href="mailto:mrrdwan370@gmail.com" class="btn btn-sm btn-outline-primary" dir="ltr"><i class="fa-solid fa-envelope me-2"></i>mrrdwan370@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 {% endblock %}
