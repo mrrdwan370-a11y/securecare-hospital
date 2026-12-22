@@ -308,10 +308,42 @@ parameters are reflected - not vulnerabilities.</li>
 <tr><td>Booking outside working hours</td><td>Tested: refused, no row created</td><td>Refused</td><td>manual test T9</td></tr>
 <tr><td>Security headers on a page</td><td>Tested: 5 of 5 present</td><td>5 of 5 present</td><td>manual test T10</td></tr>
 </table>
-<div class="ok"><strong>Automated test suite:</strong> 58 Django tests pass (<code>python manage.py test</code>), covering
+<div class="ok"><strong>Automated test suite:</strong> 70 Django tests pass (<code>python manage.py test</code>), covering
 registration, login, logout, role permissions, doctor and patient restrictions, administrator permissions,
 booking, cancellation, schedule validation, double booking, IDOR, injection-safe queries, CSRF and input
 validation. <strong>Scripted manual security tests:</strong> 10 of 10 passed.</div>
+
+<h3>Where the code and the raw evidence live</h3>
+<p>The full project is published as a repository, so every claim in this section can be checked against the
+files that produced it: <a href="https://github.com/mrrdwan370-a11y/securecare-hospital">
+https://github.com/mrrdwan370-a11y/securecare-hospital</a></p>
+<table>
+<tr><th>What</th><th>Where in the repository</th></tr>
+<tr><td>sqlmap runs (vulnerable endpoint, dumped rows, safe endpoint)</td><td><code>security_testing/evidence/sqlmap_*.log</code></td></tr>
+<tr><td>ZAP passive scans before and after hardening</td><td><code>security_testing/evidence/zap_initial_alerts.json</code>, <code>zap_final_alerts.json</code> (plus the HTML reports)</td></tr>
+<tr><td>Ten scripted manual tests</td><td><code>security_testing/evidence/manual_tests.json</code>, <code>security_testing/manual_tests.py</code></td></tr>
+<tr><td>Intercept-and-modify run (ZAP manual request: own appointment, another patient's appointment, a cancel for another patient, the administrator area)</td><td><code>security_testing/evidence/intercept/</code></td></tr>
+<tr><td>The application, tests and templates</td><td>the rest of the repository</td></tr>
+</table>
+<div class="note"><strong>Rules the repository follows:</strong> it holds code and evidence only. The deliberately
+vulnerable lab endpoint exists in the code and in the local test environment; it is never part of any public
+deployment. No database, no <code>.env</code> and no virtual environment is committed: the database is created by
+<code>python manage.py migrate</code> and filled with demo data by <code>python manage.py seed_demo</code>.</div>
+
+<h3>Intercept and modify, through OWASP ZAP</h3>
+<p>A real patient session was opened against the local instance, the request was captured, one field was changed
+in the captured text and the request was sent back through ZAP. The response recorded below is the one ZAP
+received from the running application.</p>
+<table>
+<tr><th>Case</th><th>Request after modification</th><th>Server answer</th></tr>
+<tr><td>The patient opens their own appointment (baseline)</td><td><code>GET /appointments/1/</code></td><td>200 OK</td></tr>
+<tr><td>The same request with the appointment id changed to another patient's (4)</td><td><code>GET /appointments/4/</code></td><td>403 Forbidden, and the attempt is written to the activity log</td></tr>
+<tr><td>The same session posting a cancel for appointment 4</td><td><code>POST /appointments/4/cancel/</code></td><td>Redirected back with an error; the appointment stayed pending and the attempt is logged</td></tr>
+<tr><td>The patient session asking for the administrator area</td><td><code>GET /dashboard/staff/</code></td><td>403 Forbidden, logged as a blocked access</td></tr>
+</table>
+<div class="note">The request and response text of all four cases is in
+<code>security_testing/evidence/intercept/*.txt</code>, with <code>summary.json</code>, a one-page summary image and
+a screenshot of the activity log showing the blocked attempts.</div>
 
 <h2>18. Installation guide</h2>
 <pre>1) Install Python 3.10 or newer from python.org (tick "Add Python to PATH")
@@ -335,7 +367,7 @@ validation. <strong>Scripted manual security tests:</strong> 10 of 10 passed.</d
 
 <h2>19. Testing guide</h2>
 <h3>Automated tests</h3>
-<pre>python manage.py test                 # 58 tests
+<pre>python manage.py test                 # 70 tests
 python manage.py test appointments    # booking rules only
 python manage.py test accounts        # authentication and roles</pre>
 <h3>Manual checks to show in the demo</h3>
@@ -377,9 +409,31 @@ python manage.py test accounts        # authentication and roles</pre>
 <pre>sqlmap -u "http://127.0.0.1:8000/lab/vulnerable/?username=ahmed.ali" --batch --dbms=SQLite --union-char=1 --sql-query="SELECT * FROM securitylab_labuser"</pre>
 and show the dumped table. Then run the same command against /lab/safe/ and show that it is not injectable.</li>
 <li><strong>ZAP</strong> (2 min): show the before and after reports and explain the two Medium findings and their fixes.</li>
-<li><strong>Tests</strong> (1 min): run <code>python manage.py test</code> and show 58 passing tests.</li>
+<li><strong>Tests</strong> (1 min): run <code>python manage.py test</code> and show 70 passing tests.</li>
 <li><strong>Close</strong> (1 min): the three lessons - validate on the server, never trust the client, log everything.</li>
 </ol>
 <p style="margin-top:16pt;color:#5b6b81;font-size:9pt">Evidence folder: <code>security_testing/evidence/</code> -
 sqlmap logs, ZAP reports (HTML and JSON), the scripted manual test results, and the screenshots.</p>
+
+<h2 class="pagebreak">21. Interface: two languages, two themes, phone layout</h2>
+<p>The interface serves the three roles in Arabic and English, in a light and a dark theme, and it works on a phone
+without horizontal scrolling.</p>
+<ul>
+<li><strong>Languages.</strong> Arabic is the default and the page direction switches to right-to-left with it. The
+switch sits in the navigation bar of every page, including the login and registration screens and the three
+dashboards. Everything a user reads is translated: navigation, headings, form labels and placeholders, the flash
+messages after an action, validation errors, page titles, appointment status labels, weekday names, audit-log action
+labels and the empty-state lines. The catalogue holds 382 strings and all 382 are translated; proper nouns and stored
+data (doctor names, e-mail addresses, clinic names) stay as they are, and a doctor's biography is stored in both
+languages.</li>
+<li><strong>Theme.</strong> Light is the default; the toggle in the navigation bar switches to dark and the choice is
+remembered between visits (a cookie plus local storage). The server reads the cookie and renders the right theme on the
+first paint, so there is no white flash, and an invalid value falls back to light.</li>
+<li><strong>Phone layout.</strong> The sidebar collapses into a menu button, tables shrink to the screen and wrap their
+text instead of clipping it, and every form and button stays reachable at 390&nbsp;px wide.</li>
+<li><strong>How it was checked.</strong> Six pages (home, doctor list, booking flow, and the patient, doctor and
+administrator dashboards) were rendered in both languages, both themes and at three widths (390, 768 and
+1440&nbsp;px): 72 renders. Each render measured the document width against the viewport width, so no page scrolls
+sideways, and each was inspected as an image. The screenshots are in <code>docs/ui-shots/</code>.</li>
+</ul>
 </body></html>
