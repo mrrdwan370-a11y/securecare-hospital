@@ -189,11 +189,33 @@ python manage.py runserver</pre>
 <p>اختبرت <bdi dir="ltr">IDOR</bdi>، وتصعيد الصلاحيات، و<bdi dir="ltr">CSRF</bdi>، وحقن في فورم الدخول، و<bdi dir="ltr">XSS</bdi> مخزّن، وقفل الحساب بعد خمس محاولات، وحجز خارج مواعيد العمل، وهيدرز الأمان.</p>
 <p>النتيجة: <strong>عشرة من عشرة نجحت</strong>، يعني النظام منع كل المحاولات دي.</p>
 
-<h3>د) ثمانية وخمسين اختبار آلي</h3>
+<h3>د) سبعين اختبار آلي</h3>
 <pre>python manage.py test</pre>
-<p>بيغطوا: التسجيل، والدخول، والخروج، وصلاحيات الأدوار، وقيود الدكتور والمريض، وصلاحيات الأدمن، والحجز، والإلغاء، وصحة الجدول، ومنع الحجز المزدوج، و<bdi dir="ltr">IDOR</bdi>، وأمان الاستعلامات، و<bdi dir="ltr">CSRF</bdi>، والتحقق من المدخلات.</p>
+<p>بيغطوا: التسجيل، والدخول، والخروج، وصلاحيات الأدوار، وقيود الدكتور والمريض، وصلاحيات الأدمن، والحجز، والإلغاء، وصحة الجدول، ومنع الحجز المزدوج، و<bdi dir="ltr">IDOR</bdi>، وأمان الاستعلامات، و<bdi dir="ltr">CSRF</bdi>، والتحقق من المدخلات، وتبديل اللغة، وحفظ الثيم بعد إغلاق المتصفح.</p>
 
-<h2>٨. أسئلة متوقعة وإجابتها</h2>
+<h3>هـ) اعتراض الطلب وتعديله</h3>
+<p>ده غير الاختبار الآلي: طلب حقيقي من المتصفح اتعترض واتعدّل وهو في السكة، والطلب والرد محفوظين كنص زي ما هما في <span class="en" dir="ltr">security_testing/evidence/intercept/</span>.</p>
+<table>
+  <thead><tr><th style="width:38%">اللي عدّلته</th><th style="width:18%">الرد</th><th style="width:44%">اللي حصل</th></tr></thead>
+  <tr><td>موعد بتاع نفس المريض</td><td><span class="en" dir="ltr">200</span></td><td>اتفتح عادي، ده السلوك الصح.</td></tr>
+  <tr><td>رقم الموعد اتغيّر لموعد مريض تاني</td><td><span class="en" dir="ltr">403</span></td><td>اتمنع، واتسجل <bdi dir="ltr">IDOR</bdi> في الـ <span class="en" dir="ltr">audit log</span>.</td></tr>
+  <tr><td>طلب إلغاء لموعد مريض تاني</td><td><span class="en" dir="ltr">302</span></td><td>الإلغاء اترفض والموعد فضل زي ما هو.</td></tr>
+  <tr><td>فتح صفحة الأدمن كمريض</td><td><span class="en" dir="ltr">403</span></td><td>اتمنع من أول بوابة صلاحيات.</td></tr>
+</table>
+
+<h2>٨. الواجهة: لغتين وثيمين وشاشة موبايل</h2>
+<p>ده الجزء اللي بيبان في العرض من أول ثانية، ولو الدكتور سأل عنه لازم تكون عارفه بالتفصيل.</p>
+<table>
+  <thead><tr><th style="width:26%">الحاجة</th><th style="width:74%">إزاي اتعملت</th></tr></thead>
+  <tr><td>لغتين</td><td>عربي <bdi dir="ltr">RTL</bdi> هو الافتراضي، وفيه زرار <span class="en" dir="ltr">AR / EN</span> في كل صفحة. الترجمة كلها في ملفات <bdi dir="ltr">gettext</bdi> عربي، ومفيش جملة مكتوبة بالإنجليزي جوّه الواجهة العربية. أسماء الدكاتنة والإيميلات وأسماء التخصصات بالإنجليزي زي ما هي، لأنها أعلام مش واجهة.</td></tr>
+  <tr><td>الثيم</td><td>فاتح افتراضي، وزرار بيبدّل لدارك. الاختيار بيتحفظ في <bdi dir="ltr">cookie</bdi>، فلو قفلت المتصفح وفتحته تاني بيفضل زي ما اخترته، والدارك مقروء مش أسود على أسود.</td></tr>
+  <tr><td>الموبايل</td><td>الصفحات كلها بتتظبط على عرض <bdi dir="ltr">390</bdi> من غير أي سكرول أفقي: الجداول بتضيق وبتلف نصها، والأزرار بتنزل تحت الشارات بدل ما تتزاحم معاها.</td></tr>
+  <tr><td>الترجمة</td><td>كل اللي المستخدم بيقراه مترجم: القوائم، عناوين الصفحات، أسماء الحقول ونصوص المساعدة، رسائل النجاح والخطأ، رسائل التحقق، أسماء الحالات، أسماء أيام الأسبوع، وأسماء العناصر في سجل النشاط. الكاتالوج فيه <bdi dir="ltr">481</bdi> نص، وكلهم مترجمين (<bdi dir="ltr">481/481</bdi>). أسماء الدكاتنة والإيميلات وأسماء العيادات بتفضل زي ما هي، لأنها أعلام مش واجهة.</td></tr>
+  <tr><td>الإثبات</td><td><bdi dir="ltr">72</bdi> صورة في <span class="en" dir="ltr">docs/ui-shots/</span>: ست صفحات × لغتين × ثيمين × تلات عروض (<bdi dir="ltr">390</bdi> و<bdi dir="ltr">768</bdi> و<bdi dir="ltr">1440</bdi>)، وكلها اتقاست إن مفيش سكرول أفقي.</td></tr>
+</table>
+<div class="tip">لو حبّيت توريها في ثانيتين: افتح الرئيسية، دوس <span class="en" dir="ltr">EN</span> وبعدها <span class="en" dir="ltr">AR</span>، وبعدها زرار الثيم مرتين، وبعدها صغّر النافذة لعرض الموبايل. كله شغال من غير نت.</div>
+
+<h2>٩. أسئلة متوقعة وإجابتها</h2>
 <table>
   <thead><tr><th style="width:34%">السؤال</th><th style="width:66%">الإجابة</th></tr></thead>
   <tr><td>ليه استخدمت <bdi dir="ltr">SQLite</bdi>؟</td><td>المشروع محلي وللمرحلة الدراسية، و<bdi dir="ltr">Django</bdi> بيدعم تغييره لـ <bdi dir="ltr">PostgreSQL</bdi> بتغيير سطرين في <span class="en" dir="ltr">settings.py</span>.</td></tr>
@@ -204,24 +226,25 @@ python manage.py runserver</pre>
   <tr><td>إزاي بتحمي كلمات السر؟</td><td><bdi dir="ltr">Django</bdi> بيعمل <bdi dir="ltr">hash</bdi> بـ <bdi dir="ltr">PBKDF2</bdi>، ومفيش كلمة سر مخزنة كنص، وفيه <bdi dir="ltr">validators</bdi> للكلمة الضعيفة.</td></tr>
 </table>
 
-<h2>٩. سيناريو العرض في عشر دقايق</h2>
+<h2>١٠. سيناريو العرض في عشر دقايق</h2>
 <ol>
-  <li>افتح الصفحة الرئيسية، وبعدها التخصصات، وبعدها دكتور، واحجز ميعاد. دقيقتين.</li>
+  <li>افتح الصفحة الرئيسية، وبدّل اللغة عربي/إنجليزي والثيم قدامهم، وبعدها التخصصات، وبعدها دكتور، واحجز ميعاد. دقيقتين.</li>
   <li>ادخل كدكتور ووافق على الطلب. دقيقة.</li>
   <li>ادخل كأدمن ووريهم إدارة التخصصات والـ <span class="en" dir="ltr">Audit Log</span>. دقيقتين.</li>
   <li>جرّب تحجز نفس الميعاد من متصفح تاني، المفروض يترفض. دقيقة.</li>
   <li>بأداة <bdi dir="ltr">Burp</bdi> غيّر رقم الموعد في الرابط، المفروض يطلع <span class="en" dir="ltr">403</span>. دقيقتين.</li>
   <li>شغّل <bdi dir="ltr">sqlmap</bdi> على الـ <bdi dir="ltr">lab</bdi>، وبعدها على الـ <bdi dir="ltr">safe</bdi>. دقيقتين.</li>
-  <li>اقفل بـ <span class="en" dir="ltr">python manage.py test</span> وطلّع ثمانية وخمسين اختبار ناجح. نص دقيقة.</li>
+  <li>اقفل بـ <span class="en" dir="ltr">python manage.py test</span> وطلّع سبعين اختبار ناجح. نص دقيقة.</li>
 </ol>
 <div class="tip">لو النت قطع في القاعة، المشروع كله شغال <bdi dir="ltr">offline</bdi>، لأن <bdi dir="ltr">Bootstrap</bdi> والخطوط والأيقونات كلها جوّه <span class="en" dir="ltr">static/vendor</span>.</div>
 
-<h2>١٠. حاجات تتأكد منها قبل التسليم</h2>
+<h2>١١. حاجات تتأكد منها قبل التسليم</h2>
 <ul>
   <li>غيّر الباسوردات التجريبية، وخلي <span class="en" dir="ltr">LAB_MODE=False</span> في ملف <span class="en" dir="ltr">.env</span>.</li>
   <li>متكتبش <span class="en" dir="ltr">SECRET_KEY</span> الحقيقي في الكود، ومترفعش ملف <span class="en" dir="ltr">.env</span> على <bdi dir="ltr">GitHub</bdi>، لأنه موجود في <span class="en" dir="ltr">.gitignore</span>.</li>
-  <li>اعمل <span class="en" dir="ltr">git init</span> و<span class="en" dir="ltr">commit</span> وارفع على <bdi dir="ltr">GitHub</bdi>، لأنه مطلوب في المتطلبات.</li>
-  <li>خد الاسكرين شوتس من قائمة الـ <bdi dir="ltr">14</bdi> صورة اللي في ملف التوثيق.</li>
+  <li>الريبو اترفع خلاص: <span class="en" dir="ltr">https://github.com/mrrdwan370-a11y/securecare-hospital</span>، وفيه الكود من غير قاعدة بيانات ولا <span class="en" dir="ltr">.env</span> ولا <bdi dir="ltr">venv</bdi>.</li>
+  <li>الديمو المتسجل مدته <bdi dir="ltr">3:32</bdi> دقيقة، وفيه التلات أدوار والحجز ورفض الـ <bdi dir="ltr">IDOR</bdi> والـ <bdi dir="ltr">lab</bdi> والموبايل والثيم الداكن، والتعليق كله بالعربي. الرابط: <span class="en" dir="ltr">https://github.com/mrrdwan370-a11y/securecare-hospital/blob/main/docs/SecureCare-Demo.mp4</span></li>
+  <li>الاسكرين شوتس كلها في <span class="en" dir="ltr">docs/ui-shots/</span>، ومنها اللي في ملف التوثيق.</li>
 </ul>
 </body>
 </html>

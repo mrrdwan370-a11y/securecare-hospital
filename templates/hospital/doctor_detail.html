@@ -27,7 +27,7 @@
           <ul class="list-unstyled meta mb-0">
             <li class="mb-2"><i class="fa-solid fa-briefcase-medical me-2 text-primary"></i>{% blocktrans count counter=doctor.years_experience %}{{ counter }} year of experience{% plural %}{{ counter }} years of experience{% endblocktrans %}</li>
             <li class="mb-2"><i class="fa-solid fa-building-user me-2 text-primary"></i>{{ doctor.clinic }}</li>
-            <li class="mb-2"><i class="fa-solid fa-money-bill-wave me-2 text-primary"></i>Consultation fee: {{ doctor.consultation_fee }} EGP</li>
+            <li class="mb-2"><i class="fa-solid fa-money-bill-wave me-2 text-primary"></i>{% blocktrans with fee=doctor.consultation_fee %}Consultation fee: {{ fee }} EGP{% endblocktrans %}</li>
             {% if doctor.phone %}<li class="mb-2"><i class="fa-solid fa-phone me-2 text-primary"></i>{{ doctor.phone }}</li>{% endif %}
             {% if doctor.email %}<li class="mb-2"><i class="fa-solid fa-envelope me-2 text-primary"></i>{{ doctor.email }}</li>{% endif %}
             <li><i class="fa-solid fa-circle-check me-2 text-success"></i>{% trans "Accepting appointments" %}</li>

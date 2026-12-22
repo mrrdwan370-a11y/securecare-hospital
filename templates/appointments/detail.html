@@ -5,8 +5,8 @@
   <div class="container" style="max-width:820px">
     <div class="page-head">
       <div>
-        <h1 class="h3 mb-1">Appointment #{{ appointment.pk }}</h1>
-        <div class="sub">Created {{ appointment.created_at|date:"d M Y, H:i" }}</div>
+        <h1 class="h3 mb-1">{% blocktrans with pk=appointment.pk %}Appointment #{{ pk }}{% endblocktrans %}</h1>
+        <div class="sub">{% blocktrans with when=appointment.created_at|date:"d M Y, H:i" %}Created {{ when }}{% endblocktrans %}</div>
       </div>
       <span class="badge bg-{{ appointment.status_badge }} badge-status">{{ appointment.get_status_display }}</span>
     </div>

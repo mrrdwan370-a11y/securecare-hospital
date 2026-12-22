@@ -102,7 +102,7 @@ class LoginTests(TestCase):
             reverse("accounts:login"), {"username": "patient1", "password": "wrong-password"}
         )
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Wrong username or password")
+        self.assertContains(response, "اسم المستخدم أو كلمة السر غلط")
 
     @override_settings(LOGIN_MAX_ATTEMPTS=5, LOGIN_LOCKOUT_MINUTES=15)
     def test_account_locks_after_five_failures(self):

@@ -23,7 +23,7 @@
           <td><strong>{{ entry.action|audit_action }}</strong></td>
           <td class="meta">{{ entry.username_snapshot|audit_user }}</td>
           <td class="meta">{{ entry.description|audit_text }}</td>
-          <td class="meta">{{ entry.model_name }}{% if entry.object_id %} #{{ entry.object_id }}{% endif %}</td>
+          <td class="meta">{{ entry.model_name|audit_model }}{% if entry.object_id %} #{{ entry.object_id }}{% endif %}</td>
           <td class="meta">{{ entry.ip_address|default:"-" }}</td>
           <td>
             {% if entry.severity == "critical" %}<span class="badge bg-danger">{% trans "critical" %}</span>

@@ -5,7 +5,7 @@
   <div class="container">
     <div class="page-head">
       <div>
-        <h1 class="h3 mb-1">Lab result - {{ mode }} endpoint</h1>
+        <h1 class="h3 mb-1">{% if mode == "vulnerable" %}{% trans "Lab result - the vulnerable version" %}{% else %}{% trans "Lab result - the safe version" %}{% endif %}</h1>
         <div class="sub">{% trans "Input:" %}<code>{{ username }}</code></div>
       </div>
       <a href="/lab/" class="btn btn-outline-primary btn-sm">{% trans "Back to the lab" %}</a>

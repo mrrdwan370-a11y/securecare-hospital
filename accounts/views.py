@@ -73,7 +73,7 @@ def login_view(request):
                 messages.error(request, _("Too many failed attempts. The account is now locked for a few minutes."))
             else:
                 remaining = max(0, 5 - attempts)
-                messages.error(request, f"Wrong username or password. {remaining} attempt(s) left before a temporary lock.")
+                messages.error(request, _("Wrong username or password. %(n)s attempt(s) left before a temporary lock.") % {"n": remaining})
 
     return render(request, "accounts/login.html", {"form": form, "next": next_url})
 

@@ -128,6 +128,12 @@ def write_mo(entries, plurals):
 
 def main():
     used = used_messages()
+    # Labels and help texts that Django generates from a field name (for
+    # example "Start time") are never literals in the source, so they are not
+    # found by the scan. Every entry in the dictionary still belongs in the
+    # catalogue, otherwise those labels stay English at runtime.
+    for key in TRANSLATIONS:
+        used.setdefault(key, None)
     plurals = {k: v for k, v in used.items() if v}
     entries, missing, bad_shape = {}, [], []
     for msgid, plural in used.items():

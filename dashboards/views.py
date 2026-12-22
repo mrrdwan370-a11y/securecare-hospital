@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from accounts.decorators import doctor_required, patient_required
@@ -129,7 +130,7 @@ def doctor_appointment_action(request, pk, action):
         log_action(request, f"appointment_{action}",
                    f"Doctor {request.user.username} set appointment #{pk} to {mapping[action]}",
                    obj=appointment)
-        messages.success(request, f"Appointment #{pk} is now {mapping[action]}.")
+        messages.success(request, _("Appointment #%(pk)s is now %(what)s.") % {"pk": pk, "what": _(mapping[action])})
     return redirect("dashboards:doctor_appointments")
 
 

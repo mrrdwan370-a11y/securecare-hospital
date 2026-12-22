@@ -53,6 +53,12 @@ msgstr[3] "%(counter)s سنين"
 msgstr[4] "%(counter)s سنة"
 msgstr[5] "%(counter)s سنة"
 
+msgid "%(what)s saved."
+msgstr "تم حفظ %(what)s."
+
+msgid "%(what)s updated."
+msgstr "تم تحديث %(what)s."
+
 msgid "1. Choose a day"
 msgstr "١. اختار اليوم"
 
@@ -80,6 +86,9 @@ msgstr "؟ الإجراء ده بيتسجل في سجل النشاط ومش مم
 msgid "A modern hospital built around the patient"
 msgstr "مستشفى حديث مبني حول المريض"
 
+msgid "A password is required for a new doctor account."
+msgstr "لازم كلمة سر لحساب الدكتور الجديد."
+
 msgid "About the doctor"
 msgstr "عن الدكتور"
 
@@ -92,6 +101,12 @@ msgstr "بيستقبل مواعيد"
 msgid "Account"
 msgstr "الحساب"
 
+msgid "Account %(who)s is now %(state)s."
+msgstr "الحساب %(who)s بقى %(state)s."
+
+msgid "Account email"
+msgstr "إيميل الحساب"
+
 msgid "Action"
 msgstr "الإجراء"
 
@@ -100,6 +115,9 @@ msgstr "الإجراء أو الوصف"
 
 msgid "Actions"
 msgstr "إجراءات"
+
+msgid "Activate"
+msgstr "تفعيل"
 
 msgid "Active"
 msgstr "مفعّل"
@@ -116,14 +134,26 @@ msgstr "العنوان"
 msgid "Admin area access denied"
 msgstr "محاولة دخول مرفوضة على منطقة الإدارة"
 
+msgid "Admin set appointment #%(pk)s to %(what)s"
+msgstr "الأدمن غيّر حالة الموعد #%(pk)s إلى %(what)s"
+
 msgid "Administrator"
 msgstr "أدمن"
 
 msgid "Administrator dashboard"
 msgstr "لوحة تحكم الأدمن"
 
+msgid "After 5 wrong attempts the account is locked for a few minutes."
+msgstr "بعد ٥ محاولات غلط الحساب بيتقفل كام دقيقة."
+
+msgid "After five wrong attempts the account is locked for a few minutes."
+msgstr "بعد خمس محاولات غلط، الحساب بيتقفل كام دقيقة."
+
 msgid "All appointments"
 msgstr "كل المواعيد"
+
+msgid "All changes are written to the audit log with your username and IP address."
+msgstr "كل التغييرات بتتسجل في سجل النشاط باسم المستخدم وعنوان IP."
 
 msgid "All doctors"
 msgstr "كل الأطباء"
@@ -140,11 +170,23 @@ msgstr "كل الحالات"
 msgid "Already registered?"
 msgstr "مسجل قبل كده؟"
 
+msgid "An account with this email already exists."
+msgstr "فيه حساب مسجل بالإيميل ده بالفعل."
+
 msgid "Appointment"
-msgstr "الموعد"
+msgstr "موعد"
+
+msgid "Appointment #%(pk)s"
+msgstr "الموعد #%(pk)s"
+
+msgid "Appointment #%(pk)s is now %(what)s."
+msgstr "الموعد #%(pk)s بقى %(what)s."
 
 msgid "Appointment %(what)s"
 msgstr "الموعد %(what)s"
+
+msgid "Appointment approved"
+msgstr "تمت الموافقة على الموعد"
 
 msgid "Appointment booked"
 msgstr "تم حجز موعد"
@@ -158,11 +200,17 @@ msgstr "حجوزات المواعيد"
 msgid "Appointment cancelled"
 msgstr "تم إلغاء موعد"
 
+msgid "Appointment rejected"
+msgstr "تم رفض الموعد"
+
 msgid "Appointment status changed"
 msgstr "تم تغيير حالة موعد"
 
 msgid "Appointments"
 msgstr "المواعيد"
+
+msgid "Approve"
+msgstr "موافقة"
 
 msgid "Approved"
 msgstr "تمت الموافقة"
@@ -172,6 +220,12 @@ msgstr "العربية"
 
 msgid "Are you sure you want to delete"
 msgstr "متأكد إنك عايز تحذف"
+
+msgid "At least 8 characters, not a common password."
+msgstr "٨ حروف على الأقل، ومش كلمة سر شائعة."
+
+msgid "Audit log entry"
+msgstr "سجل نشاط"
 
 msgid "Availability comes straight from each doctor's schedule"
 msgstr "الأوقات جاية مباشرة من جدول كل دكتور"
@@ -184,6 +238,9 @@ msgstr "رجوع للصفحة الرئيسية"
 
 msgid "Back to the lab"
 msgstr "رجوع للمعمل"
+
+msgid "Bio"
+msgstr "نبذة"
 
 msgid "Blocked access to %(url)s"
 msgstr "محاولة دخول مرفوضة على %(url)s"
@@ -239,6 +296,9 @@ msgstr "ملغي"
 msgid "Cardiology, neurology, pediatrics and more"
 msgstr "القلب والأعصاب والأطفال وأكثر"
 
+msgid "Care you can trust,"
+msgstr "رعاية تثق فيها،"
+
 msgid "Care you can trust, booked in a minute."
 msgstr "رعاية تثق فيها، وحجز في دقيقة."
 
@@ -257,6 +317,9 @@ msgstr "اختار التخصص"
 msgid "Clinic"
 msgstr "العيادة"
 
+msgid "Clinic or department name"
+msgstr "اسم العيادة أو القسم"
+
 msgid "Compare consultants, clinics and fees."
 msgstr "قارن بين الاستشاريين والعيادات والرسوم."
 
@@ -272,6 +335,12 @@ msgstr "تأكيد الحجز"
 msgid "Consultants you can book today"
 msgstr "استشاريين تقدر تحجز معاهم النهارده"
 
+msgid "Consultation fee"
+msgstr "رسوم الاستشارة"
+
+msgid "Consultation fee: %(fee)s EGP"
+msgstr "رسوم الاستشارة: %(fee)s جنيه"
+
 msgid "Consultations"
 msgstr "الاستشارات"
 
@@ -280,6 +349,9 @@ msgstr "اتصل بنا"
 
 msgid "Contact information"
 msgstr "معلومات الاتصال"
+
+msgid "Contact message"
+msgstr "رسالة تواصل"
 
 msgid "Contact us"
 msgstr "اتصل بنا"
@@ -298,6 +370,12 @@ msgstr "إنشاء حساب"
 
 msgid "Create your patient account"
 msgstr "أنشئ حساب المريض بتاعك"
+
+msgid "Created"
+msgstr "تم الإنشاء"
+
+msgid "Created %(when)s"
+msgstr "اتعمل في %(when)s"
 
 msgid "Critical"
 msgstr "خطير"
@@ -320,11 +398,20 @@ msgstr "تاريخ الميلاد"
 msgid "Day"
 msgstr "اليوم"
 
+msgid "Day of week"
+msgstr "يوم الأسبوع"
+
+msgid "Deactivate"
+msgstr "تعطيل"
+
 msgid "Delete"
 msgstr "حذف"
 
 msgid "Delete record"
 msgstr "حذف سجل"
+
+msgid "Deleted: %(what)s"
+msgstr "تم الحذف: %(what)s"
 
 msgid "Departments"
 msgstr "الأقسام"
@@ -335,6 +422,15 @@ msgstr "اكتب الأعراض أو سبب الزيارة"
 msgid "Description"
 msgstr "الوصف"
 
+msgid "Description ar"
+msgstr "الوصف بالعربي"
+
+msgid "Description en"
+msgstr "الوصف بالإنجليزي"
+
+msgid "Disable"
+msgstr "تعطيل"
+
 msgid "Disabled"
 msgstr "معطّل"
 
@@ -343,6 +439,9 @@ msgstr "لوحة Django"
 
 msgid "Doctor"
 msgstr "الدكتور"
+
+msgid "Doctor %(who)s set appointment #%(pk)s to %(what)s"
+msgstr "الدكتور %(who)s غيّر حالة الموعد #%(pk)s إلى %(what)s"
 
 msgid "Doctor area"
 msgstr "منطقة الدكتور"
@@ -356,6 +455,12 @@ msgstr "لوحة الدكتور"
 msgid "Doctor name, clinic or specialty"
 msgstr "اسم الدكتور أو العيادة أو التخصص"
 
+msgid "Doctor profile"
+msgstr "ملف دكتور"
+
+msgid "Doctor schedule"
+msgstr "جدول دكتور"
+
 msgid "Doctor schedules"
 msgstr "جداول الأطباء"
 
@@ -363,7 +468,7 @@ msgid "Doctor scheduling"
 msgstr "جدولة الأطباء"
 
 msgid "Doctor time off"
-msgstr "إجازات الأطباء"
+msgstr "إجازة دكتور"
 
 msgid "Doctor time off added"
 msgstr "تمت إضافة إجازة لدكتور"
@@ -376,6 +481,9 @@ msgstr "الأطباء"
 
 msgid "Doctors in this specialty"
 msgstr "أطباء هذا التخصص"
+
+msgid "EGP"
+msgstr "جنيه"
 
 msgid "Edit"
 msgstr "تعديل"
@@ -395,6 +503,15 @@ msgstr "طوارئ ٢٤/٧"
 msgid "Emergency: 123"
 msgstr "الطوارئ: ١٢٣"
 
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "End date"
+msgstr "تاريخ النهاية"
+
+msgid "End time"
+msgstr "وقت النهاية"
+
 msgid "English"
 msgstr "الإنجليزية"
 
@@ -403,6 +520,9 @@ msgstr "كل المواعيد اللي على حسابك."
 
 msgid "Every booking is validated again on the server."
 msgstr "كل حجز بيتحقق منه تاني في السيرفر."
+
+msgid "Every login, booking, admin change and blocked attempt is recorded here."
+msgstr "كل تسجيل دخول وحجز وتعديل من الأدمن ومحاولة ممنوعة بتتسجل هنا."
 
 msgid "Every specialty below is stored in the database, so the administrator can add or edit them at any time."
 msgstr "كل تخصص هنا متخزّن في قاعدة البيانات، فالأدمن يقدر يضيف أو يعدّل في أي وقت."
@@ -431,6 +551,9 @@ msgstr "دوّر على دكتور"
 msgid "First name"
 msgstr "الاسم الأول"
 
+msgid "Font Awesome class, e.g. fa-heart-pulse"
+msgstr "كلاس Font Awesome، مثال fa-heart-pulse"
+
 msgid "Friday"
 msgstr "الجمعة"
 
@@ -457,6 +580,9 @@ msgstr "ده اللي بيحصل في مواعيدك."
 
 msgid "Hidden"
 msgstr "مخفي"
+
+msgid "Holiday"
+msgstr "عطلة"
 
 msgid "Holidays"
 msgstr "العطلات"
@@ -497,8 +623,17 @@ msgstr "المدخل:"
 msgid "Invalid registration form"
 msgstr "فورم تسجيل غير صحيح"
 
+msgid "Is active"
+msgstr "مفعّل"
+
+msgid "Is available"
+msgstr "متاح للحجز"
+
 msgid "Isolated security lab."
 msgstr "معمل أمان معزول."
+
+msgid "It uses a separate table of fake records, never the real accounts."
+msgstr "بتستخدم جدول منفصل ببيانات وهمية، ومش بتلمس الحسابات الحقيقية."
 
 msgid "Joined"
 msgstr "تاريخ التسجيل"
@@ -506,11 +641,23 @@ msgstr "تاريخ التسجيل"
 msgid "Keep your contact details up to date so the hospital can reach you."
 msgstr "خلّي بيانات الاتصال محدّثة علشان المستشفى تقدر توصلك."
 
+msgid "Kind"
+msgstr "النوع"
+
 msgid "LAB_MODE=True"
 msgstr "LAB_MODE=True"
 
 msgid "Lab result"
 msgstr "نتيجة المعمل"
+
+msgid "Lab result - %(mode)s endpoint"
+msgstr "نتيجة المعمل - النسخة %(mode)s"
+
+msgid "Lab result - the safe version"
+msgstr "نتيجة المعمل - النسخة الآمنة"
+
+msgid "Lab result - the vulnerable version"
+msgstr "نتيجة المعمل - النسخة الضعيفة"
 
 msgid "Language"
 msgstr "اللغة"
@@ -520,6 +667,12 @@ msgstr "اسم العائلة"
 
 msgid "Latest appointments"
 msgstr "أحدث المواعيد"
+
+msgid "Length of one appointment in minutes"
+msgstr "طول الموعد بالدقايق"
+
+msgid "Letters, digits and @/./+/-/_ only."
+msgstr "حروف وأرقام و@/./+/-/_ بس."
 
 msgid "Live"
 msgstr "مباشر"
@@ -548,11 +701,17 @@ msgstr "إدارة الكل"
 msgid "Management"
 msgstr "الإدارة"
 
+msgid "Mark completed"
+msgstr "تمييز كمكتمل"
+
 msgid "Max"
 msgstr "الأقصى"
 
 msgid "Max appointments"
 msgstr "أقصى عدد مواعيد"
+
+msgid "Maximum appointments in this working window"
+msgstr "أقصى عدد مواعيد في الفترة دي"
 
 msgid "Medical specialties"
 msgstr "التخصصات الطبية"
@@ -587,6 +746,12 @@ msgstr "الاسم (عربي)"
 msgid "Name (EN)"
 msgstr "الاسم (إنجليزي)"
 
+msgid "Name ar"
+msgstr "الاسم بالعربي"
+
+msgid "Name en"
+msgstr "الاسم بالإنجليزي"
+
 msgid "New appointment"
 msgstr "موعد جديد"
 
@@ -601,6 +766,9 @@ msgstr "حساب مريض جديد: %(who)s"
 
 msgid "New patient?"
 msgstr "مريض جديد؟"
+
+msgid "New record"
+msgstr "سجل جديد"
 
 msgid "New specialty"
 msgstr "تخصص جديد"
@@ -643,6 +811,9 @@ msgstr "مفيش أطباء."
 
 msgid "No double booking"
 msgstr "مفيش حجز مكرر"
+
+msgid "No free slots on"
+msgstr "مفيش أوقات فاضية يوم"
 
 msgid "No free slots on %(day)s. Try another day above."
 msgstr "مفيش أوقات فاضية يوم %(day)s. جرّب يوم تاني من اللي فوق."
@@ -761,6 +932,12 @@ msgstr "منطقة المريض"
 msgid "Patient dashboard"
 msgstr "لوحة المريض"
 
+msgid "Patient or doctor"
+msgstr "مريض أو دكتور"
+
+msgid "Patient profile"
+msgstr "ملف مريض"
+
 msgid "Patient registered"
 msgstr "تم تسجيل مريض جديد"
 
@@ -788,6 +965,9 @@ msgstr "طلبات قيد الانتظار"
 msgid "Phone"
 msgstr "الهاتف"
 
+msgid "Photo"
+msgstr "الصورة"
+
 msgid "Pick a free slot"
 msgstr "اختار وقت فاضي"
 
@@ -796,6 +976,9 @@ msgstr "اختار القسم اللي يناسب شكوتك."
 
 msgid "Please correct the errors in the form."
 msgstr "صحّح الأخطاء اللي في الفورم."
+
+msgid "Please pick another day."
+msgstr "اختار يوم تاني."
 
 msgid "Previous"
 msgstr "السابق"
@@ -814,6 +997,9 @@ msgstr "تم تحديث الملف الشخصي"
 
 msgid "Public website"
 msgstr "الموقع العام"
+
+msgid "Qualification"
+msgstr "المؤهل"
 
 msgid "Query that ran"
 msgstr "الاستعلام اللي اتنفذ"
@@ -839,8 +1025,14 @@ msgstr "التسجيل بينشئ حساب مريض دايمًا. حسابات �
 msgid "Registration rejected"
 msgstr "تم رفض التسجيل"
 
+msgid "Reject"
+msgstr "رفض"
+
 msgid "Rejected"
 msgstr "مرفوض"
+
+msgid "Required for a new doctor. Leave empty to keep the current password."
+msgstr "مطلوب لدكتور جديد. سيبه فاضي لو عايز تحتفظ بكلمة السر الحالية."
 
 msgid "Review"
 msgstr "مراجعة"
@@ -863,6 +1055,9 @@ msgstr "بيانات وهمية في جدول المعمل"
 msgid "Saturday"
 msgstr "السبت"
 
+msgid "Save"
+msgstr "حفظ"
+
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
@@ -878,6 +1073,15 @@ msgstr "الجداول"
 msgid "Search"
 msgstr "بحث"
 
+msgid "Search by name"
+msgstr "ابحث بالاسم"
+
+msgid "Search name or specialty"
+msgstr "ابحث بالاسم أو التخصص"
+
+msgid "Search username, name, email or phone"
+msgstr "ابحث باسم المستخدم أو الاسم أو البريد أو الهاتف"
+
 msgid "Secure appointment booking"
 msgstr "حجز مواعيد آمن"
 
@@ -892,6 +1096,9 @@ msgstr "مستشفى سيكيور كير بيجمع استشاريين من عش
 
 msgid "SecureCare Hospital is a fictional hospital created for a university cybersecurity project. It offers medical consultations, doctor scheduling and appointment booking for three roles: patient, doctor and administrator."
 msgstr "مستشفى سيكيور كير مستشفى خيالي اتعمل لمشروع جامعي في أساسيات الأمن السيبراني، وبيقدّم استشارات طبية وجدولة أطباء وحجز مواعيد لثلاثة أدوار: المريض والدكتور والأدمن."
+
+msgid "SecureCare Hospital offers medical consultations, doctor scheduling and appointment booking for three roles: patient, doctor and administrator."
+msgstr "مستشفى سيكيور كير بيقدّم استشارات طبية وجدولة أطباء وحجز مواعيد لثلاثة أدوار: المريض والدكتور والأدمن."
 
 msgid "Security"
 msgstr "الأمان"
@@ -914,11 +1121,20 @@ msgstr "تعيين"
 msgid "Severity"
 msgstr "الخطورة"
 
+msgid "Sign in to %(name)s"
+msgstr "تسجيل الدخول إلى %(name)s"
+
 msgid "Slot"
+msgstr "مدة الموعد"
+
+msgid "Slot duration"
 msgstr "مدة الموعد"
 
 msgid "Slot length from the doctor's schedule"
 msgstr "مدة الموعد حسب جدول الدكتور"
+
+msgid "Slug"
+msgstr "المعرّف"
 
 msgid "Specialist clinics"
 msgstr "عيادات تخصصية"
@@ -927,13 +1143,19 @@ msgid "Specialties"
 msgstr "التخصصات"
 
 msgid "Specialty"
-msgstr "التخصص"
+msgstr "تخصص"
 
 msgid "Specialty created"
 msgstr "تمت إضافة تخصص"
 
 msgid "Specialty updated"
 msgstr "تم تحديث تخصص"
+
+msgid "Start date"
+msgstr "تاريخ البداية"
+
+msgid "Start time"
+msgstr "وقت البداية"
 
 msgid "Status"
 msgstr "الحالة"
@@ -977,11 +1199,17 @@ msgstr "الدكتور بيوافق أو يرفض، وأنت تقدر تلغي �
 msgid "The doctor is not available on that date."
 msgstr "الدكتور مش متاح في اليوم ده."
 
+msgid "The doctor is on leave on"
+msgstr "الدكتور في إجازة يوم"
+
 msgid "The doctor is on leave on %(day)s. Please pick another day."
 msgstr "الدكتور في إجازة يوم %(day)s. اختار يوم تاني."
 
 msgid "The error was logged. In production the technical details are never shown to the visitor."
 msgstr "الخطأ اتسجل. في بيئة الإنتاج التفاصيل التقنية مش بتظهر للزائر أبدًا."
+
+msgid "The hospital is closed on"
+msgstr "المستشفى مغلق يوم"
 
 msgid "The hospital is closed on %(day)s (public holiday). Please pick another day."
 msgstr "المستشفى مقفول يوم %(day)s (إجازة رسمية). اختار يوم تاني."
@@ -1006,6 +1234,9 @@ msgstr "الصفحة دي بتتحقق من ملكية الموعد في الس�
 
 msgid "This page exists only when"
 msgstr "الصفحة دي موجودة بس لما"
+
+msgid "This username is already taken."
+msgstr "اسم المستخدم ده محجوز."
 
 msgid "Thursday"
 msgstr "الخميس"
@@ -1037,11 +1268,17 @@ msgstr "محاولات فاشلة كتير. الحساب اتقفل كام دق�
 msgid "Total"
 msgstr "الإجمالي"
 
+msgid "Try another day above."
+msgstr "جرّب يوم تاني من فوق."
+
 msgid "Tuesday"
 msgstr "الثلاثاء"
 
 msgid "Type"
 msgstr "النوع"
+
+msgid "Uncheck to hide the doctor from booking (on leave, etc.)"
+msgstr "شيل العلامة عشان الدكتور يختفي من الحجز (أجازة أو غياب)."
 
 msgid "University cybersecurity project (Option 2: Secure Web Application)."
 msgstr "مشروع جامعي في أساسيات الأمن السيبراني (الخيار الثاني: تطبيق ويب آمن)."
@@ -1051,6 +1288,9 @@ msgstr "المواعيد القادمة"
 
 msgid "Upcoming hospital holidays"
 msgstr "عطلات المستشفى القادمة"
+
+msgid "Used to sign in and to receive notifications."
+msgstr "بيستخدم في الدخول واستقبال الإشعارات."
 
 msgid "User"
 msgstr "المستخدم"
@@ -1078,6 +1318,9 @@ msgstr "عرض وحجز"
 
 msgid "View all"
 msgstr "عرض الكل"
+
+msgid "View and book"
+msgstr "عرض وحجز"
 
 msgid "View doctors"
 msgstr "عرض الأطباء"
@@ -1115,6 +1358,12 @@ msgstr "الوقت"
 msgid "Working hours"
 msgstr "مواعيد العمل"
 
+msgid "Wrong username or password. %(n)s attempt(s) left before a temporary lock."
+msgstr "اسم المستخدم أو كلمة السر غلط. فاضل %(n)s محاولة قبل القفل المؤقت."
+
+msgid "Years experience"
+msgstr "سنين الخبرة"
+
 msgid "You cannot deactivate an administrator account."
 msgstr "مش ممكن تعطّل حساب أدمن."
 
@@ -1145,8 +1394,14 @@ msgstr "دورك مش مسموح له يفتح الصفحة دي. التحقق �
 msgid "Your weekly working windows are set by the hospital administration."
 msgstr "مواعيد عملك الأسبوعية بتتحدد من إدارة المستشفى."
 
+msgid "active"
+msgstr "مفعّل"
+
 msgid "administrator"
 msgstr "أدمن"
+
+msgid "and it accepts local connections only."
+msgstr "وبتقبل اتصالات محلية بس."
 
 msgid "and it accepts local connections only. It uses a separate table of fake records, never the real accounts."
 msgstr "وبتقبل اتصالات محلية بس، وبتستخدم جدول منفصل ببيانات وهمية ومش بتلمس الحسابات الحقيقية."
@@ -1154,17 +1409,38 @@ msgstr "وبتقبل اتصالات محلية بس، وبتستخدم جدول 
 msgid "anonymous"
 msgstr "زائر"
 
+msgid "approved"
+msgstr "مقبول"
+
 msgid "at"
 msgstr "الساعة"
+
+msgid "booked in a minute."
+msgstr "وحجز في دقيقة."
+
+msgid "cancelled"
+msgstr "ملغي"
 
 msgid "closed"
 msgstr "مغلق"
 
+msgid "completed"
+msgstr "مكتمل"
+
 msgid "critical"
 msgstr "حرج"
 
+msgid "disabled"
+msgstr "موقوف"
+
 msgid "doctor"
 msgstr "دكتور"
+
+msgid "e.g. MD, PhD - Cairo University"
+msgstr "مثال: بكالوريوس طب - جامعة القاهرة"
+
+msgid "free"
+msgstr "متاح"
 
 msgid "info"
 msgstr "معلومة"
@@ -1175,8 +1451,29 @@ msgstr "يوم"
 msgid "patient"
 msgstr "مريض"
 
+msgid "patient account(s)"
+msgstr "حساب مريض"
+
+msgid "pending"
+msgstr "قيد الانتظار"
+
+msgid "public holiday"
+msgstr "عطلة رسمية"
+
+msgid "record(s)"
+msgstr "سجل"
+
+msgid "rejected"
+msgstr "مرفوض"
+
 msgid "until the doctor approves"
 msgstr "لحد ما الدكتور يوافق"
 
 msgid "warning"
 msgstr "تحذير"
+
+msgid "years"
+msgstr "سنة"
+
+msgid "years of experience"
+msgstr "سنوات خبرة"

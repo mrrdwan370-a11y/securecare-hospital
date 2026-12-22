@@ -614,6 +614,151 @@ TRANSLATIONS = {
     "Doctor name, clinic or specialty":
         "اسم الدكتور أو العيادة أو التخصص",
 
+    "Appointment approved":
+        "تمت الموافقة على الموعد",
+    "Appointment rejected":
+        "تم رفض الموعد",
+    "Doctor %(who)s set appointment #%(pk)s to %(what)s":
+        "الدكتور %(who)s غيّر حالة الموعد #%(pk)s إلى %(what)s",
+    "Admin set appointment #%(pk)s to %(what)s":
+        "الأدمن غيّر حالة الموعد #%(pk)s إلى %(what)s",
+    "approved":
+        "مقبول",
+    "rejected":
+        "مرفوض",
+    "pending":
+        "قيد الانتظار",
+    "completed":
+        "مكتمل",
+    "cancelled":
+        "ملغي",
+    "An account with this email already exists.":
+        "فيه حساب مسجل بالإيميل ده بالفعل.",
+    "This username is already taken.":
+        "اسم المستخدم ده محجوز.",
+    "A password is required for a new doctor account.":
+        "لازم كلمة سر لحساب الدكتور الجديد.",
+    # --- form labels, help texts and flash messages (full sweep) ---
+    "Letters, digits and @/./+/-/_ only.":
+        "حروف وأرقام و@/./+/-/_ بس.",
+    "At least 8 characters, not a common password.":
+        "٨ حروف على الأقل، ومش كلمة سر شائعة.",
+    "Start time":
+        "وقت البداية",
+    "End time":
+        "وقت النهاية",
+    "Qualification":
+        "المؤهل",
+    "e.g. MD, PhD - Cairo University":
+        "مثال: بكالوريوس طب - جامعة القاهرة",
+    "Years experience":
+        "سنين الخبرة",
+    "Bio":
+        "نبذة",
+    "Consultation fee":
+        "رسوم الاستشارة",
+    "Clinic or department name":
+        "اسم العيادة أو القسم",
+    "Photo":
+        "الصورة",
+    "Is available":
+        "متاح للحجز",
+    "Is active":
+        "مفعّل",
+    "Uncheck to hide the doctor from booking (on leave, etc.)":
+        "شيل العلامة عشان الدكتور يختفي من الحجز (أجازة أو غياب).",
+    "Account email":
+        "إيميل الحساب",
+    "Used to sign in and to receive notifications.":
+        "بيستخدم في الدخول واستقبال الإشعارات.",
+    "Required for a new doctor. Leave empty to keep the current password.":
+        "مطلوب لدكتور جديد. سيبه فاضي لو عايز تحتفظ بكلمة السر الحالية.",
+    "Name en":
+        "الاسم بالإنجليزي",
+    "Name ar":
+        "الاسم بالعربي",
+    "Slug":
+        "المعرّف",
+    "Description en":
+        "الوصف بالإنجليزي",
+    "Description ar":
+        "الوصف بالعربي",
+    "Font Awesome class, e.g. fa-heart-pulse":
+        "كلاس Font Awesome، مثال fa-heart-pulse",
+    "Day of week":
+        "يوم الأسبوع",
+    "Slot duration":
+        "مدة الموعد",
+    "Length of one appointment in minutes":
+        "طول الموعد بالدقايق",
+    "Maximum appointments in this working window":
+        "أقصى عدد مواعيد في الفترة دي",
+    "Start date":
+        "تاريخ البداية",
+    "End date":
+        "تاريخ النهاية",
+    "Kind":
+        "النوع",
+    # --- flash messages ---
+    "Wrong username or password. %(n)s attempt(s) left before a temporary lock.":
+        "اسم المستخدم أو كلمة السر غلط. فاضل %(n)s محاولة قبل القفل المؤقت.",
+    "Appointment #%(pk)s is now %(what)s.":
+        "الموعد #%(pk)s بقى %(what)s.",
+    "Account %(who)s is now %(state)s.":
+        "الحساب %(who)s بقى %(state)s.",
+    "%(what)s saved.":
+        "تم حفظ %(what)s.",
+    "%(what)s updated.":
+        "تم تحديث %(what)s.",
+    "Deleted: %(what)s":
+        "تم الحذف: %(what)s",
+    "active":
+        "مفعّل",
+    "disabled":
+        "موقوف",
+    # --- lab result headings ---
+    "Lab result - the vulnerable version":
+        "نتيجة المعمل - النسخة الضعيفة",
+    "Lab result - the safe version":
+        "نتيجة المعمل - النسخة الآمنة",
+    # --- model names shown in the activity log ---
+    "Appointment":
+        "موعد",
+    "Doctor profile":
+        "ملف دكتور",
+    "Patient profile":
+        "ملف مريض",
+    "Specialty":
+        "تخصص",
+    "Doctor schedule":
+        "جدول دكتور",
+    "Doctor time off":
+        "إجازة دكتور",
+    "Holiday":
+        "عطلة",
+    "Contact message":
+        "رسالة تواصل",
+    "Audit log entry":
+        "سجل نشاط",
+    # --- login card, appointment detail, doctor fee, lab headings ---
+    "Sign in to %(name)s":
+        "تسجيل الدخول إلى %(name)s",
+    "After 5 wrong attempts the account is locked for a few minutes.":
+        "بعد ٥ محاولات غلط الحساب بيتقفل كام دقيقة.",
+    "Appointment #%(pk)s":
+        "الموعد #%(pk)s",
+    "Created %(when)s":
+        "اتعمل في %(when)s",
+    "Consultation fee: %(fee)s EGP":
+        "رسوم الاستشارة: %(fee)s جنيه",
+    "Lab result - %(mode)s endpoint":
+        "نتيجة المعمل - النسخة %(mode)s",
+    "Input:":
+        "المدخل:",
+    "Back to the lab":
+        "رجوع للمعمل",
+    "Query that ran":
+        "الاستعلام اللي اتنفذ",
     # --- activity log page ---
     "%(counter)s entry. Every login, booking, admin change and blocked attempt is recorded here.":
         (

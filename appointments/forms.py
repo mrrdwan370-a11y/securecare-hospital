@@ -1,3 +1,4 @@
+from core.forms import TranslatedLabelsMixin
 """The booking form: the slot list is built from the service layer, never from
 data posted by the browser."""
 from django import forms
@@ -8,7 +9,7 @@ from .services import get_available_slots
 INPUT = {"class": "form-control"}
 
 
-class BookingForm(forms.Form):
+class BookingForm(TranslatedLabelsMixin, forms.Form):
     date = forms.DateField(widget=forms.HiddenInput)
     start_time = forms.ChoiceField(
         choices=[], widget=forms.RadioSelect(attrs={"class": "slot-radio"})

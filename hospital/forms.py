@@ -1,3 +1,4 @@
+from core.forms import TranslatedLabelsMixin
 """Administrator forms for specialties, schedules, time off and holidays."""
 from django import forms
 
@@ -7,7 +8,7 @@ INPUT = {"class": "form-control"}
 SELECT = {"class": "form-select"}
 
 
-class SpecialtyForm(forms.ModelForm):
+class SpecialtyForm(TranslatedLabelsMixin, forms.ModelForm):
     class Meta:
         model = Specialty
         fields = ("name_en", "name_ar", "slug", "description_en", "description_ar", "icon", "image", "is_active")
@@ -22,7 +23,7 @@ class SpecialtyForm(forms.ModelForm):
         }
 
 
-class DoctorScheduleForm(forms.ModelForm):
+class DoctorScheduleForm(TranslatedLabelsMixin, forms.ModelForm):
     class Meta:
         model = DoctorSchedule
         fields = ("doctor", "day_of_week", "start_time", "end_time", "slot_duration",
@@ -38,7 +39,7 @@ class DoctorScheduleForm(forms.ModelForm):
         }
 
 
-class DoctorTimeOffForm(forms.ModelForm):
+class DoctorTimeOffForm(TranslatedLabelsMixin, forms.ModelForm):
     class Meta:
         model = DoctorTimeOff
         fields = ("doctor", "start_date", "end_date", "kind", "note")
@@ -51,7 +52,7 @@ class DoctorTimeOffForm(forms.ModelForm):
         }
 
 
-class HolidayForm(forms.ModelForm):
+class HolidayForm(TranslatedLabelsMixin, forms.ModelForm):
     class Meta:
         model = Holiday
         fields = ("date", "name_en", "name_ar", "is_active")

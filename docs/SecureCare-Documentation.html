@@ -46,14 +46,14 @@ pre { padding: 7pt; white-space: pre-wrap; page-break-inside: avoid; }
 
 <div class="pagebreak"></div>
 <h1>Contents</h1>
-<ol class="toc">
-<li>Project introduction</li><li>Organization description</li><li>Application requirements</li>
+<ol class="toc" start="0">
+<li>Team and division of work</li><li>Project introduction</li><li>Organization description</li><li>Application requirements</li>
 <li>System architecture</li><li>Database design</li><li>Medical specialties</li><li>User roles</li>
 <li>Doctor scheduling</li><li>Appointment booking workflow</li><li>Application assets</li>
 <li>Asset-to-feature mapping</li><li>Threat analysis</li><li>Vulnerability testing methodology</li>
 <li>Initial scan report</li><li>Security mitigation</li><li>Final scan report</li>
 <li>Before-and-after comparison</li><li>Installation guide</li><li>Testing guide</li>
-<li>Screenshots checklist</li><li>Practical demonstration steps</li>
+<li>Screenshots checklist</li><li>Practical demonstration steps</li><li>Interface: two languages, two themes, phone layout</li>
 </ol>
 
 
@@ -61,21 +61,18 @@ pre { padding: 7pt; white-space: pre-wrap; page-break-inside: avoid; }
 <p>The project was carried out by a team of seven students. Every member owns one part of the
 deliverable and can explain and defend it; the leader coordinates the whole and presents.</p>
 <table>
-  <thead><tr><th style="width:6%">#</th><th style="width:34%">Name</th><th style="width:16%">Seat number</th><th style="width:44%">Responsibility</th></tr></thead>
+  <thead><tr><th style="width:5%">#</th><th style="width:24%">Name</th><th style="width:11%">Seat number</th><th style="width:22%">Role</th><th style="width:38%">The part of the project they own</th></tr></thead>
   <tbody>
-<tr><td>1</td><td>عمر جمعة عمر رضوان</td><td dir="ltr" style="text-align:center">412400405</td><td>قائد الفريق - التخطيط والمتابعة والعرض</td></tr>
-<tr><td>2</td><td>محمد حسين أمين حسين الصحابي</td><td dir="ltr" style="text-align:center">412400572</td><td>قاعدة البيانات والنماذج</td></tr>
-<tr><td>3</td><td>محمد عبدالله محمد عبدالرحيم</td><td dir="ltr" style="text-align:center">412400609</td><td>تطوير الواجهات ولوحات التحكم</td></tr>
-<tr><td>4</td><td>محمد عادل البسطامي الفقي</td><td dir="ltr" style="text-align:center">412400599</td><td>نظام الحجز والجدولة</td></tr>
-<tr><td>5</td><td>عمر عاطف السيد ابوحشيش</td><td dir="ltr" style="text-align:center">412400409</td><td>اختبار الاختراق بـ sqlmap و ZAP</td></tr>
-<tr><td>6</td><td>عبدالرحمن وليد ماهر حيدر</td><td dir="ltr" style="text-align:center">412400353</td><td>التصليب وهيدرز الأمان</td></tr>
-<tr><td>7</td><td>السيد وليد السيد عبد المنعم</td><td dir="ltr" style="text-align:center">412400103</td><td>التوثيق والعرض والاختبارات الآلية</td></tr>
+<tr><td>1</td><td>عمر جمعة عمر رضوان</td><td dir="ltr" style="text-align:center">412400405</td><td>قائد الفريق — التخطيط والمتابعة والعرض</td><td>إعدادات المشروع وربط التطبيقات، سكربتات التشغيل، العرض التقديمي وفيديو العرض والدفاع</td></tr>
+<tr><td>2</td><td>محمد حسين أمين حسين الصحابي</td><td dir="ltr" style="text-align:center">412400572</td><td>قاعدة البيانات والنماذج</td><td>كل ملفات models.py والترحيلات والقيد اللي بيمنع الحجز المكرر وبيانات العرض</td></tr>
+<tr><td>3</td><td>محمد عبدالله محمد عبدالرحيم</td><td dir="ltr" style="text-align:center">412400609</td><td>تطوير الواجهات ولوحات التحكم</td><td>القوالب الـ36، لوحات التحكم التالتة، شاشات الأدمن، التعريب، الوضع الليلي، التجاوب</td></tr>
+<tr><td>4</td><td>محمد عادل البسطامي الفقي</td><td dir="ltr" style="text-align:center">412400599</td><td>نظام الحجز والجدولة</td><td>محرك المواعيد وطبقة الخدمة ودورة الحجز والحالات الخمسة</td></tr>
+<tr><td>5</td><td>عمر عاطف السيد ابوحشيش</td><td dir="ltr" style="text-align:center">412400409</td><td>اختبار الاختراق بـ sqlmap و ZAP</td><td>بيئة الاختبار المعزولة، ومجلد الأدلة بكل نتائج sqlmap و ZAP والاختبارات اليدوية</td></tr>
+<tr><td>6</td><td>عبدالرحمن وليد ماهر حيدر</td><td dir="ltr" style="text-align:center">412400353</td><td>التصليب وهيدرز الأمان</td><td>هيدرز الأمان، إعدادات الجلسات والكوكيز، المصادقة والقفل بعد المحاولات، سجل النشاط</td></tr>
+<tr><td>7</td><td>السيد وليد السيد عبد المنعم</td><td dir="ltr" style="text-align:center">412400103</td><td>التوثيق والعرض والاختبارات الآلية</td><td>التوثيق ودليل المذاكرة وشرائح العرض، والـ 70 اختبار آلي</td></tr>
   </tbody>
 </table>
-<p>The division follows the architecture of the application itself: the models and constraints
-(database), the templates and dashboards (interface), the booking service and schedule engine,
-the offensive testing with sqlmap and OWASP ZAP, the hardening work, and the documentation,
-presentation and automated test suite.</p>
+<p>This is the team's own division, unchanged from the Arabic sheet they hand in with the project (<code>docs/SecureCare-Team-Work-Split-AR.pdf</code>, nine pages, one section per member with the exact files and folders each of them owns). It follows the architecture of the application: the models and constraints, the templates and dashboards, the booking service and schedule engine, the offensive testing, the hardening, and the documentation with the presentation and the automated tests.</p>
 
 <h2>1. Project introduction</h2>
 <p>SecureCare Hospital is a fictional modern hospital. This project delivers its appointment management system
@@ -412,18 +409,22 @@ and show the dumped table. Then run the same command against /lab/safe/ and show
 <li><strong>Tests</strong> (1 min): run <code>python manage.py test</code> and show 70 passing tests.</li>
 <li><strong>Close</strong> (1 min): the three lessons - validate on the server, never trust the client, log everything.</li>
 </ol>
+<h3>Recorded demonstration (3 min 33 s)</h3>
+<p>A silent screen recording of the whole flow, with Arabic captions on every screen, in this order: the Arabic home page, the AR/EN switch, the dark theme, the phone layout at 390 px in both themes, a new patient registering, the patient logging in and booking a slot, the confirmation, the refused IDOR attempt, the doctor approving the request, the administrator dashboard, the activity log with the login, the booking, the blocked attempt and the approval, and the isolated lab with the vulnerable and the safe result. It opens in the browser without an account:</p>
+<p><code>https://github.com/mrrdwan370-a11y/securecare-hospital/blob/main/docs/SecureCare-Demo.mp4</code></p>
 <p style="margin-top:16pt;color:#5b6b81;font-size:9pt">Evidence folder: <code>security_testing/evidence/</code> -
 sqlmap logs, ZAP reports (HTML and JSON), the scripted manual test results, and the screenshots.</p>
 
-<h2 class="pagebreak">21. Interface: two languages, two themes, phone layout</h2>
+<h2 class="pagebreak">22. Interface: two languages, two themes, phone layout</h2>
 <p>The interface serves the three roles in Arabic and English, in a light and a dark theme, and it works on a phone
 without horizontal scrolling.</p>
 <ul>
-<li><strong>Languages.</strong> Arabic is the default and the page direction switches to right-to-left with it. The
+<li><strong>Languages.</strong> Arabic is the default for every visitor: the interface keeps the language the visitor picked and otherwise uses the project default instead of the browser's Accept-Language header, so a browser set to English still opens in Arabic. The page direction switches to right-to-left with it. The
 switch sits in the navigation bar of every page, including the login and registration screens and the three
-dashboards. Everything a user reads is translated: navigation, headings, form labels and placeholders, the flash
+dashboards, and the choice is kept in the language cookie: that cookie is the only thing that changes the language,
+so a laptop configured in English still opens the hospital in Arabic until its user asks for English. Everything a user reads is translated: navigation, headings, form labels, help texts and placeholders, the flash
 messages after an action, validation errors, page titles, appointment status labels, weekday names, audit-log action
-labels and the empty-state lines. The catalogue holds 382 strings and all 382 are translated; proper nouns and stored
+labels and object names, and the empty-state lines. The catalogue holds 481 strings and all 481 are translated; proper nouns and stored
 data (doctor names, e-mail addresses, clinic names) stay as they are, and a doctor's biography is stored in both
 languages.</li>
 <li><strong>Theme.</strong> Light is the default; the toggle in the navigation bar switches to dark and the choice is

@@ -1,3 +1,4 @@
+from core.forms import TranslatedLabelsMixin
 """Registration, login and profile forms."""
 from django import forms
 from django.utils.translation import gettext_lazy as _
@@ -9,7 +10,7 @@ INPUT = {"class": "form-control"}
 SELECT = {"class": "form-select"}
 
 
-class PatientRegistrationForm(UserCreationForm):
+class PatientRegistrationForm(TranslatedLabelsMixin, UserCreationForm):
     """Self-service registration. Always creates a PATIENT - the role field is
     never taken from the request, so nobody can register as an administrator."""
 
@@ -37,13 +38,13 @@ class PatientRegistrationForm(UserCreationForm):
         super().__init__(*args, **kwargs)
         for name in ("username", "password1", "password2"):
             self.fields[name].widget.attrs.update(INPUT)
-        self.fields["username"].help_text = "Letters, digits and @/./+/-/_ only."
-        self.fields["password1"].help_text = "At least 8 characters, not a common password."
+        self.fields["username"].help_text = _("Letters, digits and @/./+/-/_ only.")
+        self.fields["password1"].help_text = _("At least 8 characters, not a common password.")
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower().strip()
         if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("An account with this email already exists.")
+            raise forms.ValidationError(_("An account with this email already exists."))
         return email
 
     def save(self, commit=True):
@@ -57,14 +58,14 @@ class PatientRegistrationForm(UserCreationForm):
         return user
 
 
-class SecureAuthenticationForm(AuthenticationForm):
+class SecureAuthenticationForm(TranslatedLabelsMixin, AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["username"].widget.attrs.update(INPUT)
         self.fields["password"].widget.attrs.update(INPUT)
 
 
-class PatientProfileForm(forms.ModelForm):
+class PatientProfileForm(TranslatedLabelsMixin, forms.ModelForm):
     phone = forms.CharField(max_length=20, required=False, widget=forms.TextInput(attrs=INPUT))
 
     class Meta:

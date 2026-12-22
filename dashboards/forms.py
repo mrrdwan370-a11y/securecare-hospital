@@ -1,3 +1,4 @@
+from core.forms import TranslatedLabelsMixin
 """Administrator forms: doctor accounts and profile data in one form."""
 from django import forms
 from django.contrib.auth.password_validation import validate_password
@@ -9,7 +10,7 @@ INPUT = {"class": "form-control"}
 SELECT = {"class": "form-select"}
 
 
-class DoctorForm(forms.ModelForm):
+class DoctorForm(TranslatedLabelsMixin, forms.ModelForm):
     """Creates or edits a doctor: the login account and the profile together."""
 
     username = forms.CharField(max_length=150, widget=forms.TextInput(attrs=INPUT))
@@ -58,13 +59,13 @@ class DoctorForm(forms.ModelForm):
         if self.instance and self.instance.pk:
             qs = qs.exclude(pk=self.instance.user_id)
         if qs.exists():
-            raise ValidationError("This username is already taken.")
+            raise ValidationError(_("This username is already taken."))
         return username
 
     def clean_password(self):
         password = self.cleaned_data.get("password") or ""
         if not (self.instance and self.instance.pk) and not password:
-            raise ValidationError("A password is required for a new doctor account.")
+            raise ValidationError(_("A password is required for a new doctor account."))
         if password:
             validate_password(password)
         return password

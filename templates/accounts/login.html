@@ -7,7 +7,7 @@
       <div class="brand-mark mx-auto mb-3" style="width:52px;height:52px;font-size:1.3rem;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#12539f,#2b8ce8);color:#fff">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
-      <h4 class="mb-1">Sign in to {{ HOSPITAL_NAME }}</h4>
+      <h4 class="mb-1">{% blocktrans with name=HOSPITAL_NAME %}Sign in to {{ name }}{% endblocktrans %}</h4>
       <p class="meta mb-0">{% trans "Patients, doctors and administrators use the same login page." %}</p>
     </div>
     <form method="post" novalidate>
@@ -20,7 +20,7 @@
     <p class="meta text-center mb-0">{% trans "New patient?" %}<a href="{% url 'accounts:register' %}">{% trans "Create an account" %}</a>
     </p>
     <p class="meta text-center mt-2 mb-0">
-      <i class="fa-solid fa-lock me-1"></i>After {{ 5 }} wrong attempts the account is locked for a few minutes.
+      <i class="fa-solid fa-lock me-1"></i>{% trans "After 5 wrong attempts the account is locked for a few minutes." %}
     </p>
   </div>
 </div>

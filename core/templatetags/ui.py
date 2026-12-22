@@ -8,6 +8,8 @@ register = template.Library()
 # also used by the security tests). The interface shows a translated label.
 ACTION_LABELS = {
     "admin_area_denied": _("Admin area access denied"),
+    "appointment_approve": _("Appointment approved"),
+    "appointment_reject": _("Appointment rejected"),
     "appointment_booked": _("Appointment booked"),
     "appointment_cancelled": _("Appointment cancelled"),
     "appointment_status_changed": _("Appointment status changed"),
@@ -61,7 +63,17 @@ _PATTERNS = [
     (re.compile(r"^User (.+) tried to cancel appointment #(\d+) of another user$"),
      lambda m: _("User %(who)s tried to cancel appointment #%(pk)s of another user") % {"who": m.group(1), "pk": m.group(2)}),
     (re.compile(r"^Appointment (.+)$"), lambda m: _("Appointment %(what)s") % {"what": m.group(1)}),
+    (re.compile(r"^Doctor (.+) set appointment #(\d+) to (\w+)$"),
+     lambda m: _("Doctor %(who)s set appointment #%(pk)s to %(what)s") % {"who": m.group(1), "pk": m.group(2), "what": _(m.group(3))}),
+    (re.compile(r"^Admin set appointment #(\d+) to (\w+)$"),
+     lambda m: _("Admin set appointment #%(pk)s to %(what)s") % {"pk": m.group(1), "what": _(m.group(2))}),
 ]
+
+
+@register.filter
+def audit_model(value):
+    """Translate the model name shown in the log's object column."""
+    return _(str(value or ""))
 
 
 @register.filter

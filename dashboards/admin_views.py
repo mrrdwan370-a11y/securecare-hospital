@@ -75,7 +75,7 @@ class BaseCreate(StaffRequiredMixin, CreateView):
         response = super().form_valid(form)
         log_action(self.request, f"{self.model._meta.model_name}_{self.audit_verb}",
                    f"{self.model._meta.verbose_name}: {self.object}", obj=self.object)
-        messages.success(self.request, f"{self.model._meta.verbose_name.capitalize()} saved.")
+        messages.success(self.request, _("%(what)s saved.") % {"what": _(str(self.model._meta.verbose_name))})
         return response
 
 
@@ -87,7 +87,7 @@ class BaseUpdate(StaffRequiredMixin, UpdateView):
         response = super().form_valid(form)
         log_action(self.request, f"{self.model._meta.model_name}_{self.audit_verb}",
                    f"{self.model._meta.verbose_name}: {self.object}", obj=self.object)
-        messages.success(self.request, f"{self.model._meta.verbose_name.capitalize()} updated.")
+        messages.success(self.request, _("%(what)s updated.") % {"what": _(str(self.model._meta.verbose_name))})
         return response
 
 
@@ -104,7 +104,7 @@ class BaseDelete(StaffRequiredMixin, DeleteView):
             return redirect(self.success_url)
         log_action(self.request, f"{self.model._meta.model_name}_deleted",
                    f"Deleted {self.model._meta.verbose_name}: {label}")
-        messages.success(self.request, f"Deleted: {label}")
+        messages.success(self.request, _("Deleted: %(what)s") % {"what": _(str(label))})
         return response
 
 
@@ -319,7 +319,7 @@ def toggle_user_active(request, pk):
         log_action(request, "account_toggled",
                    f"{'Activated' if user.is_active else 'Deactivated'} account {user.username}",
                    obj=user, severity=AuditLog.Severity.WARNING)
-        messages.success(request, f"Account {user.username} is now {'active' if user.is_active else 'disabled'}.")
+        messages.success(request, _("Account %(who)s is now %(state)s.") % {"who": user.username, "state": _("active") if user.is_active else _("disabled")})
     return redirect(request.META.get("HTTP_REFERER") or "dashboards:staff_patients")
 
 
@@ -379,7 +379,7 @@ def appointment_status(request, pk):
     else:
         log_action(request, "appointment_status_changed",
                    f"Admin set appointment #{pk} to {new_status}", obj=appointment)
-        messages.success(request, f"Appointment #{pk} is now {new_status}.")
+        messages.success(request, _("Appointment #%(pk)s is now %(what)s.") % {"pk": pk, "what": _(new_status)})
     return redirect(request.META.get("HTTP_REFERER") or "dashboards:staff_appointments")
 
 
