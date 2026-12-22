@@ -201,6 +201,7 @@ html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Segoe UI", "Tahoma", sa
   display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; flex: 0 0 auto;
 }
 .avatar-lg { width: 96px; height: 96px; font-size: 1.9rem; }
+img.avatar { box-shadow: 0 0 0 2px var(--sc-blue-100); }
 .meta { color: var(--sc-muted); font-size: .88rem; }
 
 /* ---------- steps ---------- */

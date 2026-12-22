@@ -14,8 +14,8 @@
       <div class="col-lg-5">
         <div class="sc-card">
           <div class="text-center">
-            {% if doctor.photo %}
-              <img src="{{ doctor.photo.url }}" class="avatar avatar-lg mx-auto" alt="{{ doctor.full_name }}">
+            {% if doctor.photo_url %}
+              <img src="{{ doctor.photo_url }}" class="avatar avatar-lg mx-auto" alt="{{ doctor.full_name }}">
             {% else %}
               <div class="avatar avatar-lg mx-auto">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>
             {% endif %}

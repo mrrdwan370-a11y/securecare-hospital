@@ -2,6 +2,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.core.validators import RegexValidator
 from django.db import models
+from django.templatetags.static import static
 from django.utils.translation import gettext_lazy as _
 
 
@@ -84,6 +85,21 @@ class PatientProfile(models.Model):
         return f"Patient: {self.user.display_name}"
 
 
+# Portraits that ship with the project in static/img/doctors/. The demo doctors
+# created by "manage.py seed_demo" have no uploaded photo, so their cards fall
+# back to these files: a fresh clone shows real portraits with no media folder.
+BUNDLED_DOCTOR_PHOTOS = {
+    "dr.hassan": "img/doctors/dr-hassan.jpg",
+    "dr.mona": "img/doctors/dr-mona.jpg",
+    "dr.adel": "img/doctors/dr-adel.jpg",
+    "dr.sara": "img/doctors/dr-sara.jpg",
+    "dr.karim": "img/doctors/dr-karim.jpg",
+    "dr.nour": "img/doctors/dr-nour.jpg",
+    "dr.tarek": "img/doctors/dr-tarek.jpg",
+    "dr.hala": "img/doctors/dr-hala.jpg",
+}
+
+
 class DoctorProfile(models.Model):
     """Public doctor profile plus the link to the doctor's login account."""
 
@@ -124,3 +140,11 @@ class DoctorProfile(models.Model):
     @property
     def full_name(self):
         return f"Dr. {self.user.display_name}"
+
+    @property
+    def photo_url(self):
+        """The uploaded photo when there is one, else the bundled portrait."""
+        if self.photo:
+            return self.photo.url
+        bundled = BUNDLED_DOCTOR_PHOTOS.get((self.user.username or "").lower())
+        return static(bundled) if bundled else ""

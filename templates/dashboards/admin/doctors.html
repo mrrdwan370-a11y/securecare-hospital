@@ -21,7 +21,11 @@
     <tbody>
       {% for doctor in doctors %}
         <tr>
-          <td><strong>{{ doctor.full_name }}</strong><div class="meta">{{ doctor.qualification }} &middot; {% blocktrans count counter=doctor.years_experience %}{{ counter }} yr{% plural %}{{ counter }} yrs{% endblocktrans %}</div></td>
+          <td><div class="d-flex align-items-center gap-2">
+            {% if doctor.photo_url %}<img src="{{ doctor.photo_url }}" class="avatar" style="width:40px;height:40px" alt="{{ doctor.full_name }}">
+            {% else %}<div class="avatar" style="width:40px;height:40px;font-size:.9rem">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</div>{% endif %}
+            <div><strong>{{ doctor.full_name }}</strong><div class="meta">{{ doctor.qualification }} &middot; {% blocktrans count counter=doctor.years_experience %}{{ counter }} yr{% plural %}{{ counter }} yrs{% endblocktrans %}</div></div>
+          </div></td>
           <td>{{ doctor.specialty.display_name }}</td>
           <td class="meta">{{ doctor.clinic }}</td>
           <td>{{ doctor.consultation_fee }} EGP</td>

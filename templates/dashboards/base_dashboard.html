@@ -4,7 +4,8 @@
   <aside class="sc-sidebar">
     <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2 mb-2">
       <div class="d-flex align-items-center gap-2">
-        <div class="avatar" style="width:44px;height:44px;font-size:.95rem">{{ user.first_name|first }}{{ user.last_name|first }}</div>
+        {% if user.is_doctor and user.doctor_profile.photo_url %}<img src="{{ user.doctor_profile.photo_url }}" class="avatar" style="width:44px;height:44px" alt="{{ user.display_name }}">
+        {% else %}<div class="avatar" style="width:44px;height:44px;font-size:.95rem">{{ user.first_name|first }}{{ user.last_name|first }}</div>{% endif %}
         <div>
           <div class="text-white fw-semibold" style="font-size:.95rem">{{ user.display_name }}</div>
           <div style="font-size:.75rem;color:#8fb3dd">{{ user.get_role_display }}</div>
